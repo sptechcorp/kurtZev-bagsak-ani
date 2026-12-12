@@ -1,0 +1,13 @@
+{% if nav %}
+<a class="ba-nav-home" href="{{ home_url }}">Home: what needs you</a>
+{% for sec in nav %}
+<div class="ba-nav-section{% if sec.open %} is-open{% endif %}">
+  <p class="ba-nav-title">{{ sec.title }}</p>
+  <ul>
+    {% for item in sec.items %}
+    <li><a href="{{ item.url }}"{% if item.current %} class="is-current" aria-current="page"{% endif %}>{{ item.label }}</a></li>
+    {% endfor %}
+  </ul>
+</div>
+{% endfor %}
+{% endif %}

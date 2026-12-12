@@ -1,0 +1,6 @@
+<li class="ba-stat ba-tone-{{ card.tone }}">
+  <a href="{{ card.url|default:'#' }}">
+    <span class="ba-stat-label">{{ card.label }}{% if card.hint %}<span class="ba-stat-hint">{{ card.hint }}</span>{% endif %}</span>
+    <span class="ba-stat-value">{{ card.value }}</span>
+  </a>
+</li>

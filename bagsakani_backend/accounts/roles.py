@@ -170,3 +170,77 @@ class LedgerAdminMixin:
         actions = super().get_actions(request)
         actions.pop('delete_selected', None)
         return actions
+
+
+# ---------------------------------------------------------------------------
+# Staff roles page (Admin > People > Staff & roles)
+# ---------------------------------------------------------------------------
+
+# One role per staff member, picked from a short list instead of ticking
+# Django groups and permissions by hand. Keys are stable (forms, tests).
+STAFF_ROLES = (
+    ('finance', FINANCE_GROUP, 'Finance & Payments',
+     'Confirms payments, refunds, farmer statements and payouts, and the SmartPath bill.'),
+    ('care', CARE_GROUP, 'Customer Care',
+     'Helps buyers and farmers: orders, stuck deliveries, disputes, chat and scam alerts. Never moves money.'),
+    ('onboarding', ONBOARDING_GROUP, 'Farmer Onboarding & Catalog',
+     'Approves farmers and their papers, and keeps products, categories and prices tidy.'),
+    ('support', SUPPORT_GROUP, 'IT / SmartPath Support',
+     'SmartPath staff: can look at everything and help people, never moves money or changes anyone\'s rights. '
+     'Also set from the server setting BAGSAKANI_SUPPORT_EMAILS on every deploy.'),
+)
+ROLE_GROUPS = tuple(group for _key, group, _label, _desc in STAFF_ROLES)
+
+
+class RoleChangeRefused(Exception):
+    pass
+
+
+def can_manage_roles(user):
+    """Only a super admin gives or removes staff roles. SmartPath support and
+    every other group can look, never change who has which rights."""
+    return bool(getattr(user, 'is_authenticated', False) and user.is_superuser and user.is_active)
+
+
+def staff_role_key(user):
+    """The one staff role key this account has ('' for none)."""
+    names = set(user.groups.values_list('name', flat=True))
+    for key, group, _label, _desc in STAFF_ROLES:
+        if group in names:
+            return key
+    return ''
+
+
+def set_staff_role(by, user, key):
+    """
+    Give `user` exactly one staff role (or none, with key ''). Only a super
+    admin may do it, never on their own account or on another super admin
+    (super admin is changed on the account page). Returns the new label.
+    """
+    from django.contrib.auth.models import Group
+
+    if not can_manage_roles(by):
+        raise RoleChangeRefused('Only a super admin can give or remove staff roles.')
+    if user.pk == by.pk:
+        raise RoleChangeRefused('You cannot change your own role.')
+    if user.is_superuser:
+        raise RoleChangeRefused('This person is a super admin. Change that on their account page first.')
+    roles = {k: (g, label) for k, g, label, _d in STAFF_ROLES}
+    if key and key not in roles:
+        raise RoleChangeRefused('Choose one of the roles in the list.')
+    if key and not user.is_active:
+        raise RoleChangeRefused('This account is switched off. Switch it on before giving it a role.')
+
+    user.groups.remove(*Group.objects.filter(name__in=ROLE_GROUPS))
+    if key:
+        group, label = roles[key]
+        user.groups.add(Group.objects.get_or_create(name=group)[0])
+        if not user.is_staff:
+            user.is_staff = True
+            user.save(update_fields=['is_staff'])
+        return label
+    # No role left: no Admin access, unless another staff group still needs it.
+    if user.is_staff and not user.groups.exists():
+        user.is_staff = False
+        user.save(update_fields=['is_staff'])
+    return 'No staff role'

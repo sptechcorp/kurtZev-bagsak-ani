@@ -1,0 +1,84 @@
+{% extends "admin/base_site.html" %}
+{% comment %}
+Admin > People > Staff & roles. Everyone with Admin access and the one role
+they have. A super admin changes a role with one choice; everyone else only
+looks. Context: rows ({user, label, key, editable, url}), roles ({key, label,
+desc}), manage (bool).
+{% endcomment %}
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Home</a>
+  &rsaquo; <a href="{% url 'admin:accounts_user_changelist' %}">Users</a>
+  &rsaquo; Staff &amp; roles
+</div>
+{% endblock %}
+{% block content %}
+<div id="content-main" class="ba-roles">
+  <p class="ba-roles-intro">
+    Each staff member has one role. The role decides which pages they see and what they may change.
+    {% if manage %}Pick a role and press Save. Only super admins can do this.{% else %}Only a super admin can change roles.{% endif %}
+  </p>
+
+  <section class="ba-section" aria-labelledby="ba-roles-what">
+    <h2 id="ba-roles-what" class="ba-section-title">What each role does</h2>
+    <dl class="ba-role-legend">
+      <div><dt>Super Admin (Owner)</dt><dd>Everything, including roles, money settings and emergency steps on an order.</dd></div>
+      {% for r in roles %}<div><dt>{{ r.label }}</dt><dd>{{ r.desc }}</dd></div>{% endfor %}
+      <div><dt>Town agriculture office (MAO / PAO)</dt><dd>Checks farmers in their town. Set on the verification desk, not here.</dd></div>
+    </dl>
+  </section>
+
+  {% if manage %}
+  <section class="ba-section" aria-labelledby="ba-roles-add">
+    <h2 id="ba-roles-add" class="ba-section-title">Add a staff member</h2>
+    <form method="post" class="ba-role-add">{% csrf_token %}
+      <label>Email of their BagsakAni account
+        <input type="email" name="email" required autocomplete="off" placeholder="name@example.com">
+      </label>
+      <label>Role
+        <select name="role" required>
+          {% for r in roles %}<option value="{{ r.key }}">{{ r.label }}</option>{% endfor %}
+        </select>
+      </label>
+      <button type="submit" class="ba-btn">Add</button>
+    </form>
+    <p class="ba-roles-note">They sign up in the BagsakAni app first. Then they sign in at this Admin with the same email.</p>
+  </section>
+  {% endif %}
+
+  <section class="ba-section" aria-labelledby="ba-roles-list">
+    <h2 id="ba-roles-list" class="ba-section-title">People with Admin access ({{ rows|length }})</h2>
+    <table class="ba-roles-table">
+      <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Last signed in</th>{% if manage %}<th scope="col">Change role</th>{% endif %}</tr></thead>
+      <tbody>
+      {% for row in rows %}
+        <tr>
+          <td><a href="{{ row.url }}">{{ row.user.name|default:"-" }}</a>{% if not row.user.is_active %} <span class="status-badge status-rejected">Switched off</span>{% endif %}</td>
+          <td>{{ row.user.email }}</td>
+          <td>{{ row.label }}</td>
+          <td>{{ row.user.last_login|date:"M j, Y"|default:"Never" }}</td>
+          {% if manage %}
+          <td>
+            {% if row.editable %}
+            <form method="post" class="ba-role-change">{% csrf_token %}
+              <input type="hidden" name="user_id" value="{{ row.user.pk }}">
+              <label class="ba-visually-hidden" for="ba-role-{{ row.user.pk }}">Role for {{ row.user.email }}</label>
+              <select name="role" id="ba-role-{{ row.user.pk }}">
+                {% for r in roles %}<option value="{{ r.key }}"{% if r.key == row.key %} selected{% endif %}>{{ r.label }}</option>{% endfor %}
+                <option value=""{% if not row.key %} selected{% endif %}>No role (remove Admin access)</option>
+              </select>
+              <button type="submit" class="ba-btn btn-secondary ba-btn-sm">Save</button>
+            </form>
+            {% elif row.user.pk == request.user.pk %}<span class="ba-quiet">You</span>
+            {% else %}<span class="ba-quiet">Super admin: change on their account page</span>{% endif %}
+          </td>
+          {% endif %}
+        </tr>
+      {% empty %}
+        <tr><td colspan="{% if manage %}5{% else %}4{% endif %}">Nobody has Admin access yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+{% endblock %}

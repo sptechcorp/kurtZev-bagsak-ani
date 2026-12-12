@@ -1136,3 +1136,88 @@ a.ba-thumb-pdf, a.ba-thumb-pdf:link, a.ba-thumb-pdf:visited {
 #result_list tbody td, #result_list tbody th { padding: 11px 12px; vertical-align: middle; }
 #changelist .paginator { border-radius: var(--ba-radius-sm); padding: 10px 12px; }
 
+
+/* ── Task menu (left sidebar, every page; 2026-12-12) ──────────────────── */
+/* Replaces Django's list of 26 database apps with the five task sections of
+   the home page. The full table list is folded at the bottom. */
+#nav-sidebar.ba-task-nav { padding: 12px 10px 24px; }
+#container .ba-task-nav a.ba-nav-home {
+  display: block; margin: 0 0 12px; padding: 9px 12px; border-radius: var(--ba-radius-sm);
+  background: var(--ba-blue); color: #ffffff; font-weight: 700; font-size: 0.875rem; text-decoration: none;
+}
+#container .ba-task-nav a.ba-nav-home:hover { background: var(--ba-blue-hover); }
+.ba-nav-section { margin: 0 0 14px; }
+.ba-nav-title {
+  margin: 0 0 4px; padding: 0 12px; font-size: 0.75rem; font-weight: 800; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--ba-text-2);
+}
+.ba-nav-section ul { margin: 0; padding: 0; list-style: none; }
+.ba-nav-section li { margin: 0; padding: 0; list-style: none; }
+#container .ba-nav-section a {
+  display: block; padding: 6px 12px; border-radius: var(--ba-radius-sm); font-size: 0.875rem;
+  line-height: 1.35; color: var(--ba-text); text-decoration: none;
+}
+#container .ba-nav-section a:hover { background: var(--ba-surface-3); color: var(--ba-blue); }
+#container .ba-nav-section a.is-current {
+  background: var(--selected-row); color: var(--ba-blue); font-weight: 700; box-shadow: inset 3px 0 0 var(--ba-blue);
+}
+#container .ba-task-nav a:focus-visible { outline: 3px solid var(--ba-focus); outline-offset: 1px; }
+.ba-nav-tables { margin-top: 18px; border-top: 1px solid var(--ba-line); padding-top: 10px; }
+.ba-nav-tables > summary {
+  cursor: pointer; padding: 6px 12px; font-size: 0.8125rem; font-weight: 600; color: var(--ba-text-2);
+}
+.ba-nav-tables #nav-filter { width: 100%; box-sizing: border-box; margin: 8px 0; }
+
+/* ── Home page: waiting-only cards, clear line, compact stats ──────────── */
+.ba-section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.ba-section-head .ba-section-title { margin-bottom: 12px; }
+.ba-section-head .ba-dash-status { margin: 0 0 12px; }
+.ba-clear-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 0; padding: 0; }
+.ba-clear-label { font-size: 0.875rem; font-weight: 600; color: var(--ba-ok-fg); }
+#container a.ba-chip, #container a.ba-chip:link, #container a.ba-chip:visited {
+  display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.8125rem;
+  background: var(--ba-badge-active-bg); color: var(--ba-badge-active-fg); text-decoration: none;
+}
+#container a.ba-chip:hover { outline: 2px solid var(--ba-ok-line); }
+
+.ba-glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.ba-glance-col {
+  background: var(--ba-surface); border: 1px solid var(--ba-line); border-radius: var(--ba-radius);
+  box-shadow: var(--ba-shadow); padding: 14px 16px;
+}
+.ba-glance-title { margin: 0 0 6px; padding: 0; font-size: 0.9375rem; font-weight: 700; color: var(--ba-text); background: none; text-transform: none; }
+.ba-stats { margin: 0; padding: 0; list-style: none; }
+.ba-stat { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ba-line); }
+.ba-stat:first-child { border-top: 0; }
+#container .ba-stat a {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 2px;
+  color: var(--ba-text); text-decoration: none;
+}
+#container .ba-stat a:hover .ba-stat-label { color: var(--ba-blue); }
+.ba-stat-label { font-size: 0.875rem; font-weight: 600; }
+.ba-stat-hint { display: block; font-size: 0.8125rem; font-weight: 400; color: var(--ba-text-2); margin-top: 2px; }
+.ba-stat-value { flex: none; font-size: 1.125rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ba-stat.ba-tone-attention .ba-stat-value,
+.ba-stat.ba-tone-attention .ba-stat-hint { color: var(--ba-badge-pending-fg); }
+
+/* ── Staff & roles page ────────────────────────────────────────────────── */
+.ba-roles { max-width: 1100px; }
+.ba-roles-intro { max-width: 60em; font-size: 0.9375rem; }
+.ba-role-legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin: 0; }
+.ba-role-legend > div {
+  background: var(--ba-surface); border: 1px solid var(--ba-line); border-radius: var(--ba-radius-sm); padding: 10px 12px;
+}
+.ba-role-legend dt { font-weight: 700; margin: 0 0 2px; }
+.ba-role-legend dd { margin: 0; font-size: 0.875rem; color: var(--ba-text-2); }
+.ba-role-add { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.ba-role-add label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 0.875rem; }
+.ba-role-add input[type="email"] { min-width: 260px; }
+.ba-roles-note { font-size: 0.8125rem; color: var(--ba-text-2); }
+.ba-roles-table { width: 100%; }
+.ba-roles-table td { vertical-align: middle; }
+.ba-role-change { display: flex; gap: 8px; align-items: center; margin: 0; }
+.ba-quiet { color: var(--ba-text-2); font-size: 0.8125rem; }
+.ba-visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}

@@ -4,6 +4,7 @@ admin.site.site_header = "BagsakAni Admin"
 admin.site.site_title = "BagsakAni Admin"
 admin.site.index_title = "Dashboard"
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
+from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
 from .models import User
@@ -80,24 +81,113 @@ class UserAdmin(BaseUserAdmin):
         ),
     )
 
-    # SmartPath support may help people (name, phone check, sign-in links) but
-    # never changes who has which rights, and cannot open a super admin's account.
+    # Only a super admin changes who has which rights. Everyone else who may
+    # edit accounts (Customer Care, SmartPath support) helps people (name,
+    # phone check, sign-in links) but cannot tick Staff, Super admin, groups or
+    # permissions, or make an ADMIN account -- before 2026-12-12 Customer Care
+    # could, which let them give themselves any role. Staff roles are given on
+    # Admin > People > Staff & roles. Nobody but a super admin opens a super
+    # admin's account.
     _RIGHTS = ('is_active', 'is_staff', 'is_superuser', 'groups', 'user_permissions', 'role', 'password')
 
     def get_readonly_fields(self, request, obj=None):
-        from .roles import is_support
-
         fields = tuple(super().get_readonly_fields(request, obj))
-        if is_support(request.user):
+        if not request.user.is_superuser:
             fields += tuple(f for f in self._RIGHTS if f not in fields)
         return fields
 
-    def has_change_permission(self, request, obj=None):
-        from .roles import is_support
+    def get_fieldsets(self, request, obj=None):
+        fieldsets = super().get_fieldsets(request, obj)
+        if obj is None and not request.user.is_superuser:
+            # The add form: a new account is a plain buyer with no role.
+            return ((None, {'classes': ('wide',), 'fields': ('email', 'name', 'phone', 'password1', 'password2')}),)
+        return fieldsets
 
-        if obj is not None and obj.is_superuser and is_support(request.user):
+    def has_change_permission(self, request, obj=None):
+        if obj is not None and obj.is_superuser and not request.user.is_superuser:
             return False
         return super().has_change_permission(request, obj)
+
+    def user_change_password(self, request, id, form_url=''):
+        # Setting a staff member's password is taking over their account:
+        # super admin only.
+        from django.contrib.admin.utils import unquote
+        from django.core.exceptions import PermissionDenied
+
+        target = self.get_object(request, unquote(id))
+        if target is not None and (target.is_staff or target.is_superuser) and not request.user.is_superuser:
+            raise PermissionDenied
+        return super().user_change_password(request, id, form_url)
+
+    def get_urls(self):
+        from django.urls import path
+
+        own = [path('staff-roles/', self.admin_site.admin_view(self.staff_roles_view),
+                    name='accounts_user_staff_roles')]
+        return own + super().get_urls()
+
+    def staff_roles_view(self, request):
+        """Who works in BagsakAni Admin and in which role; a super admin
+        changes a role here with one choice instead of ticking groups."""
+        from django.contrib import messages
+        from django.core.exceptions import PermissionDenied
+        from django.db.models import Q
+        from django.shortcuts import redirect
+        from django.template.response import TemplateResponse
+
+        from .roles import (ROLE_GROUPS, STAFF_ROLES, RoleChangeRefused, can_manage_roles, role_label,
+                            set_staff_role, staff_role_key)
+
+        if not self.has_view_permission(request):
+            raise PermissionDenied
+        manage = can_manage_roles(request.user)
+
+        if request.method == 'POST':
+            if not manage:
+                messages.error(request, 'Only a super admin can give or remove staff roles.')
+                return redirect('admin:accounts_user_staff_roles')
+            key = (request.POST.get('role') or '').strip()
+            email = (request.POST.get('email') or '').strip()
+            if email:
+                person = User.objects.filter(email__iexact=email).first()
+                if person is None:
+                    messages.error(request, f'No BagsakAni account uses {email}. Ask them to sign up in the app '
+                                            'first, then add them here.')
+                    return redirect('admin:accounts_user_staff_roles')
+            else:
+                person = User.objects.filter(pk=request.POST.get('user_id') or 0).first()
+                if person is None:
+                    messages.error(request, 'That account was not found.')
+                    return redirect('admin:accounts_user_staff_roles')
+            try:
+                label = set_staff_role(request.user, person, key)
+            except RoleChangeRefused as exc:
+                messages.error(request, str(exc))
+            else:
+                self.log_change(request, person, f'Staff role: {label}')
+                messages.success(request, f'{person.name or person.email}: {label}.')
+            return redirect('admin:accounts_user_staff_roles')
+
+        people = (User.objects.filter(Q(is_staff=True) | Q(is_superuser=True) | Q(groups__name__in=ROLE_GROUPS))
+                  .distinct().order_by('-is_superuser', 'name', 'email').prefetch_related('groups'))
+        rows = []
+        for person in people:
+            rows.append({
+                'user': person,
+                'label': role_label(person) or 'Admin access, no role',
+                'key': staff_role_key(person),
+                'editable': manage and not person.is_superuser and person.pk != request.user.pk,
+                'url': reverse('admin:accounts_user_change', args=[person.pk]),
+            })
+        context = {
+            **self.admin_site.each_context(request),
+            'title': 'Staff & roles',
+            'opts': self.model._meta,
+            'rows': rows,
+            'roles': [{'key': k, 'label': label, 'desc': desc} for k, _g, label, desc in STAFF_ROLES],
+            'manage': manage,
+        }
+        return TemplateResponse(request, 'admin/accounts/user/staff_roles.html', context)
 
     def has_add_permission(self, request):
         from .roles import is_support
