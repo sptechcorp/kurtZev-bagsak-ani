@@ -112,10 +112,24 @@ class NoSelfPromotionTests(TestCase):
         for field in ('is_superuser', 'is_staff', 'groups', 'user_permissions'):
             self.assertNotIn(field, form.fields)
 
-    def test_staff_cannot_open_a_super_admin(self):
+    def test_staff_cannot_change_a_super_admin_or_other_staff(self):
+        finance = User.objects.create_user(email='fin2@roles.test', name='Fin', password='x-123456789', is_staff=True)
         self.client.force_login(self.care)
-        page = self.client.get(reverse('admin:accounts_user_change', args=[self.owner.pk]))
-        self.assertIn(page.status_code, (302, 403))
+        for person in (self.owner, finance):
+            url = reverse('admin:accounts_user_change', args=[person.pk])
+            page = self.client.get(url)
+            self.assertIn(page.status_code, (200, 302, 403))
+            if page.status_code == 200:
+                self.assertFalse(page.context['has_change_permission'])
+            self.client.post(url, {'email': 'taken@roles.test', 'name': 'Taken'})
+            person.refresh_from_db()
+            self.assertNotEqual(person.email, 'taken@roles.test')
+
+    def test_staff_can_still_edit_a_customer(self):
+        self.client.force_login(self.care)
+        page = self.client.get(reverse('admin:accounts_user_change', args=[self.buyer.pk]))
+        self.assertEqual(page.status_code, 200)
+        self.assertTrue(page.context['has_change_permission'])
 
     def test_staff_cannot_reset_a_staff_password(self):
         other = User.objects.create_user(email='fin@roles.test', name='Fin', password='x-123456789', is_staff=True)

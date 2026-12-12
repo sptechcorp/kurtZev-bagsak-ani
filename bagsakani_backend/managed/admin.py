@@ -171,7 +171,7 @@ class ManagedStoreChargeAdmin(MoneyAdminMixin, LedgerAdminMixin, admin.ModelAdmi
     search_fields = ('seller__shop_name',)
     actions = ['waive']
 
-    @admin.action(description='Waive this month (SmartPath made a mistake or gave it free)')
+    @admin.action(permissions=['change'], description='Waive this month (SmartPath made a mistake or gave it free)')
     def waive(self, request, queryset):
         if not can_handle_money(request.user):
             self.message_user(request, 'Only BagsakAni admins can waive a fee.', level=messages.ERROR)

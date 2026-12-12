@@ -104,7 +104,11 @@ class UserAdmin(BaseUserAdmin):
         return fieldsets
 
     def has_change_permission(self, request, obj=None):
-        if obj is not None and obj.is_superuser and not request.user.is_superuser:
+        # Changing another staff member's account (their email, then "forgot
+        # password") is taking it over: only a super admin may. Staff can still
+        # open it read-only, and can edit their own name and phone.
+        if obj is not None and not request.user.is_superuser and obj.pk != request.user.pk \
+                and (obj.is_superuser or obj.is_staff):
             return False
         return super().has_change_permission(request, obj)
 
@@ -210,7 +214,7 @@ class UserAdmin(BaseUserAdmin):
             actions.pop('remove_personal_data', None)
         return actions
 
-    @admin.action(description='Remove personal data (keeps orders and payment records)')
+    @admin.action(permissions=['change'], description='Remove personal data (keeps orders and payment records)')
     def remove_personal_data(self, request, queryset):
         from django.contrib import messages
 

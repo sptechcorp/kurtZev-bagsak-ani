@@ -44,7 +44,7 @@ class SellerAgreementAdmin(MoneyAdminMixin, admin.ModelAdmin):
         except ValidationError as exc:
             self.message_user(request, '; '.join(exc.messages), messages.ERROR)
 
-    @admin.action(description='Publish selected versions (sellers will be asked to accept)')
+    @admin.action(permissions=['change'], description='Publish selected versions (sellers will be asked to accept)')
     def publish_selected(self, request, queryset):
         count = 0
         for agreement in queryset.filter(is_published=False):

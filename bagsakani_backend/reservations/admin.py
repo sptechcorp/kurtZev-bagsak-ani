@@ -23,7 +23,7 @@ class PreOrderAdmin(MoneyAdminMixin, admin.ModelAdmin):
     raw_id_fields = ('buyer', 'product', 'order', 'deposit_verified_by')
     actions = ['verify_deposits', 'mark_refund_paid']
 
-    @admin.action(description='Deposit received in GCash: hold it')
+    @admin.action(permissions=['change'], description='Deposit received in GCash: hold it')
     def verify_deposits(self, request, queryset):
         ok = 0
         for p in queryset:
@@ -34,7 +34,7 @@ class PreOrderAdmin(MoneyAdminMixin, admin.ModelAdmin):
                 self.message_user(request, f'#{p.pk}: {e.message}', messages.WARNING)
         self.message_user(request, f'{ok} deposit(s) now held.')
 
-    @admin.action(description='Refund paid to the buyer (set refund reference first)')
+    @admin.action(permissions=['change'], description='Refund paid to the buyer (set refund reference first)')
     def mark_refund_paid(self, request, queryset):
         n = queryset.filter(refund_amount__gt=0, refund_paid_at__isnull=True).exclude(refund_reference='').update(
             refund_paid_at=timezone.now())

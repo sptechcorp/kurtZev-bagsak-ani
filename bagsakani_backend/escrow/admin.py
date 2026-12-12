@@ -99,6 +99,12 @@ class PaymentAdmin(LedgerAdminMixin, MoneyAdminMixin, admin.ModelAdmin):
         except Exception:
             return 'stored'
 
+    def has_confirm_permission(self, request):
+        # Confirming a receipt moves money: staff who may change payments, or
+        # SmartPath support for its seat payments (the services check every row).
+        # View access alone is not enough.
+        return request.user.has_perm('escrow.change_payment') or is_support(request.user)
+
     def get_actions(self, request):
         actions = super().get_actions(request)
         if is_support(request.user):
@@ -106,7 +112,7 @@ class PaymentAdmin(LedgerAdminMixin, MoneyAdminMixin, admin.ModelAdmin):
             actions.update({name: every[name] for name in SUPPORT_PAYMENT_ACTIONS if name in every})
         return actions
 
-    @admin.action(description='I found the money in our account: confirm with the reference they sent')
+    @admin.action(permissions=['confirm'], description='I found the money in our account: confirm with the reference they sent')
     def confirm_receipt(self, request, queryset):
         n = 0
         for p in queryset.filter(status=Payment.Status.PENDING, proof_submitted_at__isnull=False):
@@ -119,7 +125,7 @@ class PaymentAdmin(LedgerAdminMixin, MoneyAdminMixin, admin.ModelAdmin):
         self.message_user(request, f'{n} confirmed. Only confirm what you saw arrive in the account, '
                                    'for the same amount.', messages.SUCCESS)
 
-    @admin.action(description='I could not find this money: send the receipt back')
+    @admin.action(permissions=['confirm'], description='I could not find this money: send the receipt back')
     def reject_receipt(self, request, queryset):
         return _ask_reference(self, request, queryset.filter(status=Payment.Status.PENDING,
                                                              proof_submitted_at__isnull=False),
@@ -132,7 +138,7 @@ class PaymentAdmin(LedgerAdminMixin, MoneyAdminMixin, admin.ModelAdmin):
             services.refresh_from_provider(p)
         self.message_user(request, 'Checked with PayMongo.', messages.INFO)
 
-    @admin.action(description='Staff fallback: I checked the GCash receipt, confirm as paid')
+    @admin.action(permissions=['change'], description='Staff fallback: I checked the GCash receipt, confirm as paid')
     def confirm_by_hand(self, request, queryset):
         return _ask_reference(self, request, queryset.filter(status=Payment.Status.PENDING),
                               'Confirm payments by hand',
@@ -157,7 +163,7 @@ class RefundAdmin(LedgerAdminMixin, MoneyAdminMixin, admin.ModelAdmin):
     raw_id_fields = ('buyer', 'payment', 'order', 'done_by')
     actions = ['mark_sent_by_hand']
 
-    @admin.action(description='I sent this refund by hand (GCash / bank)')
+    @admin.action(permissions=['change'], description='I sent this refund by hand (GCash / bank)')
     def mark_sent_by_hand(self, request, queryset):
         return _ask_reference(self, request, queryset.exclude(status=Refund.Status.SUCCEEDED),
                               'Refunds sent by hand',
@@ -174,13 +180,13 @@ class DisputeAdmin(LedgerAdminMixin, MoneyAdminMixin, admin.ModelAdmin):
     readonly_fields = ('status', 'refund_amount', 'resolved_by', 'resolved_at')
     actions = ['uphold_full_refund', 'reject']
 
-    @admin.action(description='Buyer was right: refund the goods, lower the farmer\'s reliability')
+    @admin.action(permissions=['change'], description='Buyer was right: refund the goods, lower the farmer\'s reliability')
     def uphold_full_refund(self, request, queryset):
         for d in queryset.filter(status=Dispute.Status.OPEN):
             services.resolve_dispute(d, request.user, upheld=True, note='Upheld in admin')
         self.message_user(request, 'Upheld.', messages.SUCCESS)
 
-    @admin.action(description='Not upheld: pay the farmer')
+    @admin.action(permissions=['change'], description='Not upheld: pay the farmer')
     def reject(self, request, queryset):
         for d in queryset.filter(status=Dispute.Status.OPEN):
             services.resolve_dispute(d, request.user, upheld=False, note='Not upheld in admin')
