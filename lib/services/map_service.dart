@@ -27,10 +27,11 @@ class GeocodeResult {
 
 /// Everything about *which* map provider is in use lives here.
 ///
-/// BagsakAni renders OpenStreetMap tiles through `flutter_map`. Swapping to
-/// another raster provider (or to Google Maps) means changing this class and
-/// the single tile layer in `LocationPickerMap` — no screen touches map
-/// provider details directly.
+/// BagsakAni draws Google Maps when the build has a `GOOGLE_MAPS_KEY` (see
+/// `lib/widgets/map/maps_config.dart`) and OpenStreetMap tiles through
+/// `flutter_map` otherwise — no key, offline, or the key rejected. This class
+/// holds the OpenStreetMap settings and the zoom limits both maps share. Only
+/// `LocationPickerMap` touches map provider details; no screen does.
 class MapProviderConfig {
   const MapProviderConfig._();
 

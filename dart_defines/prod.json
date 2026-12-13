@@ -1,3 +1,4 @@
 {
-  "API_BASE_URL": "https://bagsakani-backend.onrender.com"
+  "API_BASE_URL": "https://bagsakani-backend.onrender.com",
+  "GOOGLE_MAPS_KEY": ""
 }
