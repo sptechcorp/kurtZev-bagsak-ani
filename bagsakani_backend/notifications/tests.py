@@ -285,3 +285,35 @@ class NotificationAPITests(TestCase):
         pref = NotificationPreference.objects.get(user=self.user_a)
         self.assertFalse(pref.order_updates_enabled)
         self.assertFalse(pref.bagsak_presyo_enabled)
+
+
+class NotificationClearTests(TestCase):
+    """People clear their own notifications, one or all, and never anyone else's."""
+
+    def setUp(self):
+        self.client = APIClient()
+        self.a = User.objects.create_user(email='clear_a@example.com', name='A', password='password123')
+        self.b = User.objects.create_user(email='clear_b@example.com', name='B', password='password123')
+
+    def test_clear_one_only_own(self):
+        mine = Notification.objects.create(recipient=self.a, title='mine', message='m')
+        theirs = Notification.objects.create(recipient=self.b, title='theirs', message='t')
+        self.client.force_authenticate(user=self.a)
+        self.assertEqual(self.client.delete(f'/api/notifications/{theirs.id}/').status_code, status.HTTP_404_NOT_FOUND)
+        self.assertTrue(Notification.objects.filter(id=theirs.id).exists())
+        self.assertEqual(self.client.delete(f'/api/notifications/{mine.id}/').status_code, status.HTTP_200_OK)
+        self.assertFalse(Notification.objects.filter(id=mine.id).exists())
+
+    def test_clear_all_only_own(self):
+        Notification.objects.create(recipient=self.a, title='1', message='1')
+        Notification.objects.create(recipient=self.a, title='2', message='2')
+        Notification.objects.create(recipient=self.b, title='3', message='3')
+        self.client.force_authenticate(user=self.a)
+        res = self.client.post('/api/notifications/clear-all/')
+        self.assertEqual(res.status_code, status.HTTP_200_OK)
+        self.assertEqual(Notification.objects.filter(recipient=self.a).count(), 0)
+        self.assertEqual(Notification.objects.filter(recipient=self.b).count(), 1)
+
+    def test_needs_sign_in(self):
+        self.assertIn(self.client.post('/api/notifications/clear-all/').status_code,
+                      (status.HTTP_401_UNAUTHORIZED, status.HTTP_403_FORBIDDEN))

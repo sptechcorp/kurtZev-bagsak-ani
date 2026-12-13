@@ -868,7 +868,7 @@
   "inStock3": "Stock: {unit}",
   "inTheAppOpenProfileSettings": "Sa app, buksi ang Profile → Settings → Account kag data → Panason ang account.",
   "includedOnEveryPlan": "Upod sa kada plan",
-  "incorrectEmailOrPassword": "Sala ang email ukon password.",
+  "incorrectEmailOrPassword": "Sala ang email ukon password. Nag-sign up gamit ang Google? Pinduta ang Continue with Google, ukon gamita ang Forgot password para maghimo sang password sa sining email.",
   "increaseQuantity": "Dugangan ang kadamuon",
   "individualFarmer": "Indibidwal nga Mangunguma",
   "individualLocalFarmer": "Indibidwal nga Lokal nga Mangunguma",
@@ -2886,5 +2886,13 @@
   "chooseOwnPasswordIntro": "Temporaryo nga password ang imo gin-gamit sa pag-sign in. Pilia ang imo kaugalingon nga password para magpadayon. Indi na mag-obra ang temporaryo kon mailisan mo na ini.",
   "temporaryPassword": "Temporaryo nga password",
   "pleaseEnterTheTemporaryPassword": "Ibutang ang temporaryo nga password",
-  "errPasswordChangeRequired": "Pilia ang imo kaugalingon nga password para magpadayon."
+  "errPasswordChangeRequired": "Pilia ang imo kaugalingon nga password para magpadayon.",
+  "clearNotification": "Panas",
+  "clearAllNotifications": "Panason tanan",
+  "clearAllNotificationsTitle": "Panason ang tanan nga pahibalo?",
+  "clearAllNotificationsBody": "Madula na ini sa listahan. Indi magbag-o ang imo mga order kag mensahe.",
+  "notificationsCleared": "Napanas na ang mga pahibalo",
+  "notificationCleared": "Napanas na ang pahibalo",
+  "setAPassword": "Maghimo sang password",
+  "setPasswordGoogleHint": "Nagagamit ka sang Google. Magdugang sang password para makasulod ka man gamit ang imo email. Kon may password ka na, ini ang ibulos."
 }

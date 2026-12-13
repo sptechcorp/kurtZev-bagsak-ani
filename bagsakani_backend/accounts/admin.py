@@ -219,6 +219,7 @@ class UserAdmin(BaseUserAdmin):
         from django.contrib import messages
 
         from .deletion import AccountDeletionRefused, check_can_delete, delete_account
+        from django.contrib.admin.models import CHANGE, LogEntry
 
         if not request.user.is_superuser:
             self.message_user(request, 'Only a super admin can do this.', messages.ERROR)
@@ -229,8 +230,12 @@ class UserAdmin(BaseUserAdmin):
                 self.message_user(request, 'You cannot remove your own account here.', messages.ERROR)
                 continue
             try:
-                check_can_delete(user)
-                delete_account(user)
+                check_can_delete(user, allow_staff=True)
+                delete_account(user, by_superadmin=True)
+                LogEntry.objects.log_actions(
+                    user_id=request.user.pk, queryset=[user], action_flag=CHANGE,
+                    change_message='Account removed by super admin (personal data removed, orders kept).',
+                )
                 done += 1
             except AccountDeletionRefused as exc:
                 self.message_user(request, f'{user.email}: {exc.detail}', messages.WARNING)

@@ -172,6 +172,37 @@ class NotificationService extends ChangeNotifier {
     }
   }
 
+  /// Removes one notification from this person's list for good.
+  Future<bool> clearNotification(int id) async {
+    try {
+      await _api.delete('/api/notifications/$id/');
+      final idx = _notifications.indexWhere((n) => n.id == id);
+      if (idx != -1) {
+        if (!_notifications[idx].isRead && _unreadCount > 0) _unreadCount--;
+        _notifications.removeAt(idx);
+        notifyListeners();
+      }
+      return true;
+    } catch (e) {
+      debugPrint('[NotificationService] Error clearing notification: $e');
+      return false;
+    }
+  }
+
+  /// Removes every notification from this person's list for good.
+  Future<bool> clearAll() async {
+    try {
+      await _api.post('/api/notifications/clear-all/');
+      _notifications.clear();
+      _unreadCount = 0;
+      notifyListeners();
+      return true;
+    } catch (e) {
+      debugPrint('[NotificationService] Error clearing notifications: $e');
+      return false;
+    }
+  }
+
   /// Marks all notifications as read
   Future<bool> markAllAsRead() async {
     try {

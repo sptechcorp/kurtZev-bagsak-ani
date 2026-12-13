@@ -78,6 +78,12 @@ class _NotificationScreenState extends State<NotificationScreen> {
                       style: context.text.titleLarge!.copyWith(color: AppColors.primaryGreen),
                     ),
                   ),
+                  if (notifications.isNotEmpty)
+                    TextButton(
+                      key: const Key('clear-all-notifications'),
+                      onPressed: _confirmClearAll,
+                      child: Text(l10n.clearAllNotifications),
+                    ),
                   IconButton(
                     tooltip: l10n.notificationSettings,
                     onPressed: _showNotificationSettings,
@@ -145,7 +151,17 @@ class _NotificationScreenState extends State<NotificationScreen> {
                             ),
                             itemBuilder: (context, index) {
                               final notif = notifications[index];
-                              return Entrance(stagger: true, animate: _entranceGate.animate, child: _buildNotificationTile(notif));
+                              return Entrance(
+                                stagger: true,
+                                animate: _entranceGate.animate,
+                                child: Dismissible(
+                                  key: ValueKey('notice-${notif.id}'),
+                                  background: _clearBackground(Alignment.centerLeft),
+                                  secondaryBackground: _clearBackground(Alignment.centerRight),
+                                  onDismissed: (_) => _clearOne(notif),
+                                  child: _buildNotificationTile(notif),
+                                ),
+                              );
                             },
                           ),
                         ),
@@ -153,6 +169,44 @@ class _NotificationScreenState extends State<NotificationScreen> {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _clearBackground(Alignment alignment) {
+    return Container(
+      color: AppColors.errorSoft,
+      alignment: alignment,
+      padding: const EdgeInsets.symmetric(horizontal: AppSpace.lg),
+      child: Icon(Icons.delete_outline_rounded, color: AppColors.error),
+    );
+  }
+
+  Future<void> _clearOne(NotificationItem notif) async {
+    final ok = await notificationService.clearNotification(notif.id);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showAppSnackBar(
+      SnackBar(content: Text(ok ? l10n.notificationCleared : l10n.couldNotSavePleaseTryAgain)),
+    );
+    if (!ok) await _loadNotifications();
+  }
+
+  Future<void> _confirmClearAll() async {
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.clearAllNotificationsTitle),
+        content: Text(l10n.clearAllNotificationsBody),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l10n.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l10n.clearAllNotifications)),
+        ],
+      ),
+    );
+    if (yes != true || !mounted) return;
+    final ok = await notificationService.clearAll();
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showAppSnackBar(
+      SnackBar(content: Text(ok ? l10n.notificationsCleared : l10n.couldNotSavePleaseTryAgain)),
     );
   }
 
@@ -303,6 +357,14 @@ class _NotificationScreenState extends State<NotificationScreen> {
                   ],
                 ],
               ),
+            ),
+
+            IconButton(
+              key: ValueKey('clear-notice-${notif.id}'),
+              tooltip: l10n.clearNotification,
+              visualDensity: VisualDensity.compact,
+              onPressed: () => _clearOne(notif),
+              icon: Icon(Icons.close_rounded, size: 20, color: AppColors.secondaryText),
             ),
 
             // Unread dot

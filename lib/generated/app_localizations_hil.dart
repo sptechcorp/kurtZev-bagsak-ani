@@ -3102,7 +3102,7 @@ class AppLocalizationsHil extends AppLocalizations {
   String get includedOnEveryPlan => 'Upod sa kada plan';
 
   @override
-  String get incorrectEmailOrPassword => 'Sala ang email ukon password.';
+  String get incorrectEmailOrPassword => 'Sala ang email ukon password. Nag-sign up gamit ang Google? Pinduta ang Continue with Google, ukon gamita ang Forgot password para maghimo sang password sa sining email.';
 
   @override
   String get increaseQuantity => 'Dugangan ang kadamuon';
@@ -10444,4 +10444,28 @@ class AppLocalizationsHil extends AppLocalizations {
   @override
   String get errPasswordChangeRequired =>
       'Pilia ang imo kaugalingon nga password para magpadayon.';
+
+  @override
+  String get clearNotification => 'Panas';
+
+  @override
+  String get clearAllNotifications => 'Panason tanan';
+
+  @override
+  String get clearAllNotificationsTitle => 'Panason ang tanan nga pahibalo?';
+
+  @override
+  String get clearAllNotificationsBody => 'Madula na ini sa listahan. Indi magbag-o ang imo mga order kag mensahe.';
+
+  @override
+  String get notificationsCleared => 'Napanas na ang mga pahibalo';
+
+  @override
+  String get notificationCleared => 'Napanas na ang pahibalo';
+
+  @override
+  String get setAPassword => 'Maghimo sang password';
+
+  @override
+  String get setPasswordGoogleHint => 'Nagagamit ka sang Google. Magdugang sang password para makasulod ka man gamit ang imo email. Kon may password ka na, ini ang ibulos.';
 }

@@ -68,10 +68,17 @@ def active_order_count(user) -> int:
     )
 
 
-def check_can_delete(user):
-    if user.is_staff or user.is_superuser or user.role == User.Role.ADMIN:
+def check_can_delete(user, allow_staff=False):
+    # A super admin removing a staff account from Admin passes allow_staff;
+    # the app's own "delete my account" never does.
+    if not allow_staff and (user.is_staff or user.is_superuser or user.role == User.Role.ADMIN):
         raise AccountDeletionRefused(
             'Admin accounts cannot be deleted from the app.', 'ADMIN_ACCOUNT',
+        )
+    if allow_staff and user.is_superuser and not User.objects.filter(
+            is_superuser=True, is_active=True, deleted_at__isnull=True).exclude(pk=user.pk).exists():
+        raise AccountDeletionRefused(
+            'This is the last super admin, so it cannot be removed.', 'LAST_SUPERADMIN',
         )
     active = active_order_count(user)
     if active:
@@ -114,7 +121,7 @@ def _delete_file(field):
             logger.warning('Could not remove a file during account deletion: %s', type(e).__name__)
 
 
-def delete_account(user):
+def delete_account(user, by_superadmin=False):
     """
     Erases the user's personal data as described above. Idempotent for an
     already-deleted account. The Firebase account is removed after the
@@ -133,7 +140,7 @@ def delete_account(user):
     if user.deleted_at is not None:
         return user
 
-    check_can_delete(user)
+    check_can_delete(user, allow_staff=by_superadmin)
     firebase_uid = user.firebase_uid
     old_email = user.email
 
@@ -141,7 +148,7 @@ def delete_account(user):
         user = User.objects.select_for_update().get(pk=user.pk)
         if user.deleted_at is not None:
             return user
-        check_can_delete(user)
+        check_can_delete(user, allow_staff=by_superadmin)
 
         # Seller side.
         seller = SellerProfile.objects.filter(user=user).first()
@@ -233,6 +240,10 @@ def delete_account(user):
         user.set_unusable_password()
         user.is_active = False
         user.is_verified = False
+        # A removed staff account keeps no Admin rights.
+        user.is_staff = False
+        user.is_superuser = False
+        user.groups.clear()
         user.sessions_revoked_at = now
         user.deleted_at = now
         user.save()

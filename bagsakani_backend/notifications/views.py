@@ -166,3 +166,29 @@ class NotificationPreferenceView(APIView):
         serializer.save()
         return Response(serializer.data)
 
+
+
+class NotificationClearView(APIView):
+    """
+    DELETE /api/notifications/<id>/
+    Removes one of the user's own notifications for good.
+    """
+    permission_classes = [IsAuthenticated]
+
+    def delete(self, request, id):
+        deleted, _ = Notification.objects.filter(id=id, recipient=request.user).delete()
+        if not deleted:
+            return Response({'detail': 'Notification not found.'}, status=status.HTTP_404_NOT_FOUND)
+        return Response({'status': 'ok', 'cleared': 1})
+
+
+class NotificationClearAllView(APIView):
+    """
+    POST /api/notifications/clear-all/
+    Removes all of the user's own notifications.
+    """
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        deleted, _ = Notification.objects.filter(recipient=request.user).delete()
+        return Response({'status': 'ok', 'cleared': deleted})

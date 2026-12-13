@@ -3069,7 +3069,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get includedOnEveryPlan => 'Included on every plan';
 
   @override
-  String get incorrectEmailOrPassword => 'Incorrect email or password.';
+  String get incorrectEmailOrPassword => 'Incorrect email or password. Joined with Google? Tap Continue with Google, or use Forgot password to set a password for this email.';
 
   @override
   String get increaseQuantity => 'Increase quantity';
@@ -10350,4 +10350,28 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errPasswordChangeRequired =>
       'Choose your own password to continue.';
+
+  @override
+  String get clearNotification => 'Clear';
+
+  @override
+  String get clearAllNotifications => 'Clear all';
+
+  @override
+  String get clearAllNotificationsTitle => 'Clear all notifications?';
+
+  @override
+  String get clearAllNotificationsBody => 'They are removed from this list for good. Your orders and messages stay as they are.';
+
+  @override
+  String get notificationsCleared => 'Notifications cleared';
+
+  @override
+  String get notificationCleared => 'Notification cleared';
+
+  @override
+  String get setAPassword => 'Set a password';
+
+  @override
+  String get setPasswordGoogleHint => 'You use Google. Add a password to also log in with your email. If you set one before, this replaces it.';
 }

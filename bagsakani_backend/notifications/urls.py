@@ -6,6 +6,8 @@ from .views import (
     NotificationPreferenceView,
     DeviceTokenView,
     NotificationUnreadCountView,
+    NotificationClearView,
+    NotificationClearAllView,
 )
 
 urlpatterns = [
@@ -15,5 +17,7 @@ urlpatterns = [
     path('mark-all-read/', NotificationMarkAllReadView.as_view(), name='notification_mark_all_read'),
     path('preferences/', NotificationPreferenceView.as_view(), name='notification_preferences'),
     path('<int:id>/read/', NotificationReadView.as_view(), name='notification_read'),
+    path('clear-all/', NotificationClearAllView.as_view(), name='notification_clear_all'),
+    path('<int:id>/', NotificationClearView.as_view(), name='notification_clear'),
 ]
 

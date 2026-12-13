@@ -868,7 +868,7 @@
   "inStock3": "Stock: {unit}",
   "inTheAppOpenProfileSettings": "Sa app, buksan ang Profile → Settings → Account at data → Burahin ang account.",
   "includedOnEveryPlan": "Kasama sa bawat plan",
-  "incorrectEmailOrPassword": "Mali ang email o password.",
+  "incorrectEmailOrPassword": "Mali ang email o password. Nag-sign up gamit ang Google? Pindutin ang Continue with Google, o gamitin ang Forgot password para gumawa ng password sa email na ito.",
   "increaseQuantity": "Dagdagan ang dami",
   "individualFarmer": "Indibidwal na Magsasaka",
   "individualLocalFarmer": "Indibidwal na Lokal na Magsasaka",
@@ -2886,5 +2886,13 @@
   "chooseOwnPasswordIntro": "Pansamantalang password ang ginamit mo sa pag-sign in. Pumili ng sarili mong password para magpatuloy. Hindi na gagana ang pansamantala kapag napalitan mo na ito.",
   "temporaryPassword": "Pansamantalang password",
   "pleaseEnterTheTemporaryPassword": "Ilagay ang pansamantalang password",
-  "errPasswordChangeRequired": "Pumili ng sarili mong password para magpatuloy."
+  "errPasswordChangeRequired": "Pumili ng sarili mong password para magpatuloy.",
+  "clearNotification": "Burahin",
+  "clearAllNotifications": "Burahin lahat",
+  "clearAllNotificationsTitle": "Burahin ang lahat ng abiso?",
+  "clearAllNotificationsBody": "Mawawala na ang mga ito sa listahan. Mananatili ang iyong mga order at mensahe.",
+  "notificationsCleared": "Nabura na ang mga abiso",
+  "notificationCleared": "Nabura na ang abiso",
+  "setAPassword": "Gumawa ng password",
+  "setPasswordGoogleHint": "Gumagamit ka ng Google. Magdagdag ng password para makapag-log in ka rin gamit ang iyong email. Kung may password ka na, papalitan ito."
 }

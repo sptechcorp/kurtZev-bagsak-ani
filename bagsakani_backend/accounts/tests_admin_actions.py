@@ -46,3 +46,29 @@ class ActionRightsTests(TestCase):
         self.assertTrue({'confirm_receipt', 'reject_receipt'} <= payment_actions)
         self.assertNotIn('confirm_by_hand', payment_actions)
         self.assertFalse({'uphold_full_refund', 'reject'} & self.actions(Dispute, support))
+
+
+class SuperAdminRemovesStaffTests(TestCase):
+    """A super admin can remove a staff account from Admin, never the last super admin."""
+
+    def setUp(self):
+        from django.contrib.auth import get_user_model
+        U = get_user_model()
+        self.owner = U.objects.create_superuser(email='owner@example.com', name='Owner', password='pw-Owner-12345')
+        self.staff = U.objects.create_user(email='staff@example.com', name='Staff', password='pw-Staff-12345',
+                                           is_staff=True, role=U.Role.ADMIN)
+
+    def test_staff_account_removed_and_loses_rights(self):
+        from accounts.deletion import check_can_delete, delete_account, AccountDeletionRefused
+        with self.assertRaises(AccountDeletionRefused):
+            check_can_delete(self.staff)          # the app's own delete still refuses staff
+        delete_account(self.staff, by_superadmin=True)
+        self.staff.refresh_from_db()
+        self.assertIsNotNone(self.staff.deleted_at)
+        self.assertFalse(self.staff.is_staff)
+        self.assertFalse(self.staff.is_active)
+
+    def test_last_super_admin_is_kept(self):
+        from accounts.deletion import check_can_delete, AccountDeletionRefused
+        with self.assertRaises(AccountDeletionRefused):
+            check_can_delete(self.owner, allow_staff=True)
