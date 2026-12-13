@@ -2,9 +2,9 @@ import 'dart:math' as math;
 
 /// A single validated geographic coordinate pair.
 ///
-/// Deliberately free of any map-package types so the map provider
-/// (OpenStreetMap / flutter_map today) can be swapped without touching the
-/// models, services or screens that pass locations around.
+/// Deliberately free of any map-package types so the map provider (Google
+/// Maps with an OpenStreetMap / flutter_map fallback) can be swapped without
+/// touching the models, services or screens that pass locations around.
 class GeoPoint {
   final double latitude;
   final double longitude;

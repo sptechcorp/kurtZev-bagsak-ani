@@ -47,8 +47,14 @@ dependencies:
   image_picker: ^1.1.2
   geolocator: ^14.0.3
   web_socket_channel: ^3.0.3
+  # Maps: Google Maps when the build has GOOGLE_MAPS_KEY (web), with the
+  # OpenStreetMap map (flutter_map) as the fallback. See
+  # lib/widgets/map/maps_config.dart.
   flutter_map: 8.2.2
   latlong2: 0.9.1
+  google_maps_flutter: ^2.20.1
+  # Loads the Maps JavaScript API on the web (maps_loader_web.dart).
+  web: ^1.1.1
   url_launcher: ^6.3.2
   # Sign-in (email + password, Google) on web, Android and iOS. The
   # session is exchanged for the Django one at /api/auth/supabase/.
