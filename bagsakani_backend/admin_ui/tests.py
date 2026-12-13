@@ -223,3 +223,36 @@ class SellerApplicationReviewTests(AdminTestBase):
         self.assertEqual(self.client.post(url).status_code, 302)
         self.profile.refresh_from_db()
         self.assertEqual(self.profile.status, SellerProfile.Status.PENDING)
+
+
+class HomeAndMenuTests(AdminTestBase):
+    """The home page shows only queues with work as cards; the left menu is by task."""
+
+    def test_only_waiting_queues_are_cards(self):
+        self.client.force_login(self.admin)
+        page = self.client.get(reverse('admin:index'))
+        waiting = [c['label'] for c in page.context['queue_waiting']]
+        clear = [c['label'] for c in page.context['queue_clear']]
+        self.assertIn('Seller applications', waiting)
+        self.assertNotIn('Seller applications', clear)
+        self.profile.approve()
+        page = self.client.get(reverse('admin:index'))
+        self.assertNotIn('Seller applications', [c['label'] for c in page.context['queue_waiting']])
+        self.assertIn('Seller applications', [c['label'] for c in page.context['queue_clear']])
+        self.assertContains(page, 'Nothing waiting in')
+
+    def test_menu_is_by_task_and_marks_the_page(self):
+        self.client.force_login(self.admin)
+        page = self.client.get(reverse('admin:accounts_user_staff_roles'))
+        self.assertEqual(page.status_code, 200)
+        self.assertContains(page, 'Home: what needs you')
+        self.assertContains(page, 'All database tables')
+        self.assertContains(page, 'id="nav-filter"')
+        self.assertContains(page, 'aria-current="page">Staff &amp; roles</a>', html=False)
+
+    def test_menu_follows_permissions(self):
+        staff = self.staff('view_order')
+        self.client.force_login(staff)
+        page = self.client.get(reverse('admin:orders_order_changelist'))
+        self.assertEqual(page.status_code, 200)
+        self.assertNotContains(page, 'Staff &amp; roles')

@@ -349,8 +349,8 @@ def _sections(user):
                      'Unpaid pickup holds'),
                 item('matching.view_matchoffer', 'What buyers need (matches)', _changelist('matching', 'matchoffer'),
                      'Needs sent to nearby farmers'),
-                item('delivery_link.view_partnerjob', 'Delivery partner jobs', _changelist('delivery_link', 'partnerjob'),
-                     'SmartPath Delivery rider dispatches'),
+                item('delivery_link.view_deliverybooking', 'Deliveries (SmartPath Delivery)',
+                     _changelist('delivery_link', 'deliverybooking'), 'Each farm\'s rider booking and its status'),
             ],
         },
         {
@@ -393,6 +393,8 @@ def _sections(user):
                      _changelist('subscriptions', 'subscriptionpaymentaccount'), 'GCash / bank receiving accounts'),
                 item('smartpath_income.view_smartpathpaymentaccount', 'SmartPath seat payment account',
                      _changelist('smartpath_income', 'smartpathpaymentaccount'), 'Where farmers pay delivery seats'),
+                item('market.view_wowfundentry', 'SmartPath Women 2% (WoWFund)', _changelist('market', 'wowfundentry'),
+                     'Member purchases reported to SmartPath Women'),
             ],
         },
         {
@@ -400,10 +402,12 @@ def _sections(user):
             'title': 'People, Safety & Support',
             'desc': 'User accounts, staff roles, town officers, and safety alerts.',
             'items': [
-                item('accounts.view_user', 'Users & staff accounts', _changelist('accounts', 'user'),
-                     'Assign staff roles & check profiles'),
-                item('auth.view_group', 'Staff roles & permissions', _changelist('auth', 'group'),
-                     'Finance, Customer Care, Onboarding, IT Support'),
+                item('accounts.view_user', 'Staff & roles', _url('admin:accounts_user_staff_roles'),
+                     'Who works here and in which role'),
+                item('accounts.view_user', 'All accounts', _changelist('accounts', 'user'),
+                     'Find a buyer or farmer, check a phone number'),
+                item('auth.view_group', 'What each role may open (advanced)', _changelist('auth', 'group'),
+                     'The permissions behind each role'),
                 item('producers.view_officestaff', 'MAO / PAO town staff', _changelist('producers', 'officestaff'),
                      'Assign agriculture officers per town'),
                 item('market.view_abusesignal', 'Abuse & scam alerts', _changelist('market', 'abusesignal'),
@@ -443,6 +447,37 @@ def admin_role_badge(context):
     return role_label(user)
 
 
+@register.inclusion_tag('admin_ui/task_nav.html', takes_context=True)
+def admin_task_nav(context):
+    """
+    The left menu on every Admin page: the same task sections as the home
+    page (Orders, Farmers, Money, People, Settings) instead of Django's list
+    of 26 database apps. The page you are on is marked. No counts here: every
+    query is a round trip to the database, and this runs on every page.
+    """
+    request = context.get('request')
+    user = getattr(request, 'user', None)
+    if user is None or not user.is_authenticated:
+        return {'nav': []}
+    path = request.path
+    index = _url('admin:index') or '/admin/'
+    nav = [{**sec, 'items': [dict(it) for it in sec['items']]} for sec in _sections(user)]
+    # The page you are on: the longest menu address that this page starts
+    # with ("Stuck orders" wins over "All orders" on the stuck page).
+    best, best_len = None, 0
+    for sec in nav:
+        for it in sec['items']:
+            it['current'] = False
+            base = it['url'].split('?', 1)[0]
+            if base != index and path.startswith(base) and len(base) > best_len:
+                best, best_len = it, len(base)
+    if best is not None:
+        best['current'] = True
+    for sec in nav:
+        sec['open'] = any(it['current'] for it in sec['items'])
+    return {'nav': nav, 'home_url': _url('admin:index')}
+
+
 @register.inclusion_tag('admin_ui/dashboard.html', takes_context=True)
 def admin_dashboard(context):
     user = context['request'].user
@@ -455,6 +490,12 @@ def admin_dashboard(context):
         'stuck_url': _url('admin:orders_order_stuck') if user.has_perm('orders.view_order') else None,
         'payments_url': _changelist('escrow', 'payment', 'status__exact=PENDING') if user.has_perm('escrow.view_payment') else None,
         'queue': queue,
+        # The home page shows only the queues with work in them as cards;
+        # empty queues shrink to one "nothing waiting" line, and the
+        # information cards (being handled elsewhere) sit in "At a glance".
+        'queue_waiting': [c for c in queue if c['tone'] == ATTENTION],
+        'queue_clear': [c for c in queue if c['tone'] == OK],
+        'queue_info': [c for c in queue if c['tone'] == INFO],
         'overview': [c for c in _marketplace(user, now) if c],
         'coverage': [c for c in _coverage(user, now) if c],
         'sections': _sections(user),

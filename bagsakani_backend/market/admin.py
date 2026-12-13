@@ -104,7 +104,7 @@ class BuyerProfileAdmin(admin.ModelAdmin):
 
         return trust_for(obj.user).label
 
-    @admin.action(description='Unblock after review (missed orders before today stop counting)')
+    @admin.action(permissions=['change'], description='Unblock after review (missed orders before today stop counting)')
     def unblock_after_review(self, request, queryset):
         from .trust import unblock
 
@@ -136,7 +136,7 @@ class SellerPauseAdmin(admin.ModelAdmin):
     raw_id_fields = ('seller', 'reviewed_by')
     actions = ['lift']
 
-    @admin.action(description='Lift the pause (reviewed; listings show again)')
+    @admin.action(permissions=['change'], description='Lift the pause (reviewed; listings show again)')
     def lift(self, request, queryset):
         from .sellers import lift_pause
 
@@ -154,11 +154,11 @@ class AbuseSignalAdmin(admin.ModelAdmin):
     raw_id_fields = ('user', 'reviewed_by')
     actions = ['mark_reviewed', 'confirm_prank_on_order']
 
-    @admin.action(description='Mark reviewed (nothing wrong)')
+    @admin.action(permissions=['change'], description='Mark reviewed (nothing wrong)')
     def mark_reviewed(self, request, queryset):
         queryset.update(reviewed=True, reviewed_by=request.user)
 
-    @admin.action(description="Confirm prank: block the buyer, cancel the signal's order")
+    @admin.action(permissions=['change'], description="Confirm prank: block the buyer, cancel the signal's order")
     def confirm_prank_on_order(self, request, queryset):
         from orders.models import Order
 

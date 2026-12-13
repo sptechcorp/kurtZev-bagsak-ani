@@ -1,0 +1,19 @@
+{% load i18n admin_ui %}
+{% comment %}
+BagsakAni: the left menu groups pages by task (Orders, Farmers, Money,
+People, Settings), the same sections as the home page, instead of Django's
+list of database apps. The full table list is still at the bottom, folded,
+with Django's own filter box (nav_sidebar.js needs #nav-filter).
+{% endcomment %}
+<button class="sticky toggle-nav-sidebar" id="toggle-nav-sidebar"
+  aria-label="{% translate 'Toggle navigation' %}"></button>
+<nav class="sticky ba-task-nav" id="nav-sidebar" aria-label="{% translate 'Sidebar' %}">
+  {% admin_task_nav %}
+  <details class="ba-nav-tables">
+    <summary>All database tables</summary>
+    <input type="search" id="nav-filter"
+      placeholder="Find a table…"
+      aria-label="{% translate 'Filter navigation items' %}">
+    {% include 'admin/app_list.html' with app_list=available_apps show_changelinks=False %}
+  </details>
+</nav>

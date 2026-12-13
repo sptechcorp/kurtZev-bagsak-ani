@@ -173,11 +173,11 @@ class SellerProfileAdmin(admin.ModelAdmin):
                 return redirect('admin:sellers_sellerprofile_changelist')
         return self._render_review(request, [profile], mode, form_action='')
 
-    @admin.action(description=_('✓ Approve selected seller applications (Promote to SELLER)'))
+    @admin.action(permissions=['change'], description=_('✓ Approve selected seller applications (Promote to SELLER)'))
     def approve_selected_sellers(self, request, queryset):
         return self._bulk(request, queryset, 'approve', 'approve_selected_sellers')
 
-    @admin.action(description=_('✕ Reject selected seller applications'))
+    @admin.action(permissions=['change'], description=_('✕ Reject selected seller applications'))
     def reject_selected_sellers(self, request, queryset):
         return self._bulk(request, queryset, 'reject', 'reject_selected_sellers')
 

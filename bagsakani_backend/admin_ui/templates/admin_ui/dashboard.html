@@ -1,4 +1,12 @@
 {% load i18n %}
+{% comment %}
+Home page, top to bottom in the order staff use it:
+  1. Needs you: only the queues with work in them, as big cards; the empty
+     queues shrink to one line of green links.
+  2. Workspace by task: the five sections, also the left menu on every page.
+  3. At a glance: marketplace and coverage numbers as compact rows, not cards.
+  4. Farmer verification desk links (super admins).
+{% endcomment %}
 <div class="ba-dash">
   <header class="ba-dash-head">
     <div>
@@ -15,21 +23,29 @@
       {% if payments_url %}
         <a class="ba-btn btn-accept ba-btn-sm" href="{{ payments_url }}">Pending payments</a>
       {% endif %}
-      {% if queue %}
-        <p class="ba-dash-status {% if waiting %}is-waiting{% else %}is-clear{% endif %}" role="status">
-          <span class="ba-dot" aria-hidden="true"></span>
-          {% if waiting %}{{ waiting }} thing{{ waiting|pluralize }} waiting for you{% else %}All clear: nothing waiting{% endif %}
-        </p>
-      {% endif %}
     </div>
   </header>
 
   {% if queue %}
   <section class="ba-section" aria-labelledby="ba-queue-title">
-    <h2 id="ba-queue-title" class="ba-section-title">Needs you</h2>
-    <div class="ba-cards">
-      {% for card in queue %}{% include "admin_ui/dashboard_card.html" %}{% endfor %}
+    <div class="ba-section-head">
+      <h2 id="ba-queue-title" class="ba-section-title">Needs you</h2>
+      <p class="ba-dash-status {% if waiting %}is-waiting{% else %}is-clear{% endif %}" role="status">
+        <span class="ba-dot" aria-hidden="true"></span>
+        {% if waiting %}{{ waiting }} thing{{ waiting|pluralize }} waiting{% else %}All clear: nothing waiting{% endif %}
+      </p>
     </div>
+    {% if queue_waiting %}
+    <div class="ba-cards">
+      {% for card in queue_waiting %}{% include "admin_ui/dashboard_card.html" %}{% endfor %}
+    </div>
+    {% endif %}
+    {% if queue_clear %}
+    <p class="ba-clear-line">
+      <span class="ba-clear-label">Nothing waiting in</span>
+      {% for card in queue_clear %}<a class="ba-chip" href="{{ card.url|default:'#' }}">{{ card.label }}</a>{% endfor %}
+    </p>
+    {% endif %}
   </section>
   {% endif %}
 
@@ -57,20 +73,27 @@
   </section>
   {% endif %}
 
-  {% if overview %}
-  <section class="ba-section" aria-labelledby="ba-overview-title">
-    <h2 id="ba-overview-title" class="ba-section-title">Marketplace</h2>
-    <div class="ba-cards">
-      {% for card in overview %}{% include "admin_ui/dashboard_card.html" %}{% endfor %}
-    </div>
-  </section>
-  {% endif %}
-
-  {% if coverage %}
-  <section class="ba-section" aria-labelledby="ba-coverage-title">
-    <h2 id="ba-coverage-title" class="ba-section-title">Coverage and prices</h2>
-    <div class="ba-cards">
-      {% for card in coverage %}{% include "admin_ui/dashboard_card.html" %}{% endfor %}
+  {% if overview or coverage or queue_info %}
+  <section class="ba-section" aria-labelledby="ba-glance-title">
+    <h2 id="ba-glance-title" class="ba-section-title">At a glance</h2>
+    <div class="ba-glance">
+      {% if overview or queue_info %}
+      <div class="ba-glance-col">
+        <h3 class="ba-glance-title">Marketplace</h3>
+        <ul class="ba-stats">
+          {% for card in overview %}{% include "admin_ui/stat_row.html" %}{% endfor %}
+          {% for card in queue_info %}{% include "admin_ui/stat_row.html" %}{% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+      {% if coverage %}
+      <div class="ba-glance-col">
+        <h3 class="ba-glance-title">Coverage and prices</h3>
+        <ul class="ba-stats">
+          {% for card in coverage %}{% include "admin_ui/stat_row.html" %}{% endfor %}
+        </ul>
+      </div>
+      {% endif %}
     </div>
   </section>
   {% endif %}
