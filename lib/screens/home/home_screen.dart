@@ -1318,9 +1318,12 @@ class _HomeScreenState extends State<HomeScreen> with GuideHome {
   // EMPTY PRODUCTS
   Widget _buildEmptyProductsState() {
     return Center(
-      child: StateView.empty(
+      child: TourTarget(
+        id: 'buyer-products',
+        child: StateView.empty(
         title: _isDefaultView ? l10n.noProductsYet : l10n.noProductsFound,
         icon: _isDefaultView ? Icons.shopping_basket_outlined : Icons.search_off_rounded,
+        ),
       ),
     );
   }
@@ -1355,6 +1358,7 @@ class _HomeScreenState extends State<HomeScreen> with GuideHome {
           icon: Icons.receipt_long_outlined,
           activeIcon: Icons.receipt_long,
           label: l10n.orders,
+          tourId: 'nav-orders',
         ),
         AppNavItem(icon: Icons.map_outlined, activeIcon: Icons.map, label: l10n.map),
         AppNavItem(icon: Icons.person_outline, activeIcon: Icons.person, label: l10n.profile),

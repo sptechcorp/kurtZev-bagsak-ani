@@ -348,7 +348,8 @@ class _NearbyStoresScreenState extends State<NearbyStoresScreen> {
       return l10n.yourSessionExpiredPleaseLogIn2;
     }
     if (error is NetworkException) {
-      return l10n.noConnectionToTheServerCheck;
+      // Say which: no internet, or our server busy/starting.
+      return error.message.isNotEmpty ? error.message : l10n.noConnectionToTheServerCheck;
     }
     if (error is ApiException) {
       if (error.statusCode == 500) {
@@ -1110,7 +1111,7 @@ class _NearbyStoresScreenState extends State<NearbyStoresScreen> {
       onAction = _clearSearch;
     } else if (_stores.isEmpty) {
       title = l10n.noStoresOnTheMapYet;
-      message = l10n.pleaseCheckAgainLater;
+      message = l10n.storesShowWhenOpen;
       actionLabel = l10n.refresh;
       onAction = _loadStores;
     } else if (_nearbyOnly && _category == null) {

@@ -1,5 +1,6 @@
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../guides/tour_target.dart';
 import '../../widgets/farmer_owes_card.dart';
 import '../../widgets/managed_card.dart';
 import '../../widgets/order_delivery_card.dart';
@@ -914,6 +915,10 @@ _buildWelcomeCard(context),
 
   /// Bell with the real unread count (the old dot was always shown).
   Widget _buildNotificationButton(BuildContext context) {
+    return TourTarget(id: 'nav-notifications', child: _bell(context));
+  }
+
+  Widget _bell(BuildContext context) {
     return ListenableBuilder(
       listenable: notificationService,
       builder: (context, _) {

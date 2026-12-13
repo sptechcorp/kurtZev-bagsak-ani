@@ -40,7 +40,7 @@ class TopNavActions extends StatelessWidget {
         SizedBox(width: AppSpace.sm),
         _messagesButton(context),
         SizedBox(width: AppSpace.sm),
-        _notificationsButton(context),
+        TourTarget(id: 'nav-notifications', child: _notificationsButton(context)),
       ],
     );
   }

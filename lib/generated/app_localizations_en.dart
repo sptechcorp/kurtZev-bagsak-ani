@@ -4093,7 +4093,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noStoresMatchTheseFilters => 'No stores match these filters.';
 
   @override
-  String get noStoresOnTheMapYet => 'No stores on the map yet';
+  String get noStoresOnTheMapYet => 'No stores here yet';
 
   @override
   String noStoresWithinKmOfYou(Object? nearbyRadiusKm) {
@@ -10408,4 +10408,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String acceptFarmerOffers(int count) {
     return 'Accept $count farmer offer(s)';
   }
+
+  @override
+  String get storesShowWhenOpen => 'Farm stores will show here once farmers open them.';
 }

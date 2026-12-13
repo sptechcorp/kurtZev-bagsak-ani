@@ -4144,7 +4144,7 @@ class AppLocalizationsHil extends AppLocalizations {
       'Wala sang tindahan nga nagatugma sa sini nga mga filter.';
 
   @override
-  String get noStoresOnTheMapYet => 'Wala pa sang tindahan sa mapa';
+  String get noStoresOnTheMapYet => 'Wala pa sang tindahan diri';
 
   @override
   String noStoresWithinKmOfYou(Object? nearbyRadiusKm) {
@@ -10502,4 +10502,7 @@ class AppLocalizationsHil extends AppLocalizations {
   String acceptFarmerOffers(int count) {
     return 'Batunon ang $count ka tanyag sang mangunguma';
   }
+
+  @override
+  String get storesShowWhenOpen => 'Magguwa diri ang mga tindahan kon magbukas na ang mga mangunguma.';
 }

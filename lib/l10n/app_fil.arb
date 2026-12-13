@@ -1164,7 +1164,7 @@
   "noStoreLocationSelectedYet": "Wala pang napiling kuhanan.",
   "noStoresFound": "Walang nahanap na tindahan",
   "noStoresMatchTheseFilters": "Walang tindahang tugma sa mga filter na ito.",
-  "noStoresOnTheMapYet": "Wala pang tindahan sa mapa",
+  "noStoresOnTheMapYet": "Wala pang tindahan dito",
   "noStoresWithinKmOfYou": "Wala pang tindahan sa loob ng {nearbyRadiusKm} km mula sa iyo.",
   "noSubscription": "WALANG SUBSCRIPTION",
   "noYet": "Wala pang {tabLabel}",
@@ -2904,5 +2904,6 @@
   "scalePhotoReady": "Handa na ang litrato ng timbangan ({name})",
   "saveScaleWeight": "I-save ang timbang sa timbangan",
   "orderPlacedFromOffers": "Naipadala na ang order mula sa mga tinanggap na alok.",
-  "acceptFarmerOffers": "Tanggapin ang {count} alok ng magsasaka"
+  "acceptFarmerOffers": "Tanggapin ang {count} alok ng magsasaka",
+  "storesShowWhenOpen": "Lalabas dito ang mga tindahan kapag nagbukas na ang mga magsasaka."
 }
