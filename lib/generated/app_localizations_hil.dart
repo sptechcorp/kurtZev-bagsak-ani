@@ -2965,7 +2965,7 @@ class AppLocalizationsHil extends AppLocalizations {
 
   @override
   String get howManyFreshnessScansDoI =>
-      'Pila pa ka freshness scan ang nabilin sa akon?';
+      'Paano nagaobra ang freshness scanner?';
 
   @override
   String get howMuchSurplusSupplyDoYou => 'Pila ang imo sobra nga supply?';
@@ -7876,7 +7876,7 @@ class AppLocalizationsHil extends AppLocalizations {
 
   @override
   String get whatAreMyBestSellingProducts =>
-      'Ano ang akon pinakamabaligya nga produkto subong nga bulan?';
+      'Ano ang akon pinakamabaligya nga produkto?';
 
   @override
   String get whatAreTheCheapestTomatoesRight =>
@@ -7918,7 +7918,7 @@ class AppLocalizationsHil extends AppLocalizations {
 
   @override
   String get whatWereTheMostSoldVegetables =>
-      'Ano nga utan ang pinakamabaligya sang nagligad nga bulan?';
+      'Ano nga utan ang pinakamabaligya sa BagsakAni?';
 
   @override
   String get whatWillBeDeleted => 'Ano ang mapanas';
@@ -7955,7 +7955,7 @@ class AppLocalizationsHil extends AppLocalizations {
 
   @override
   String get whichOfMyProductsAreSelling =>
-      'Diin sa akon mga produkto ang mahinay mabaligya?';
+      'Ano nga mga order ang nag-abot sa akon tindahan?';
 
   @override
   String get whichOrdersDoINeedTo =>
@@ -7967,7 +7967,7 @@ class AppLocalizationsHil extends AppLocalizations {
 
   @override
   String get whoSellsMangoesNearMe =>
-      'Sin-o ang nagabaligya sang paho malapit sa akon?';
+      'Sin-o ang nagabaligya sang paho?';
 
   @override
   String get whoWeShareItWith => 'Kay sin-o namon ini ginapaambit';

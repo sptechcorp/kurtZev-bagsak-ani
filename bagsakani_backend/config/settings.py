@@ -807,6 +807,11 @@ AI_LLM_CACHE_SECONDS = int(os.getenv('AI_LLM_CACHE_SECONDS', '300'))
 # How the assistant chooses tools: "structured" (JSON plan, default) or
 # "native_tools" (the provider's function calling). Both are validated the same way.
 AI_ASSISTANT_PLANNER_MODE = os.getenv('AI_ASSISTANT_PLANNER_MODE', 'structured').strip().lower()
+# How Anita answers: "simple" (default; keyword routing, database lookups and
+# help-page word search, no AI provider or key needed) or "ai" (Gemini plans and
+# writes the replies; needs GEMINI_API_KEY).
+# Tests of the AI pipeline run in "ai" mode; tests_simple.py covers "simple".
+AI_ASSISTANT_MODE = os.getenv('AI_ASSISTANT_MODE', 'ai' if 'test' in sys.argv else 'simple').strip().lower()
 
 # RAG answering (knowledge_base/answering.py). Retrieval defaults fall back to
 # the AI_KB_* values above.

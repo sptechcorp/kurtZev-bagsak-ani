@@ -18,13 +18,15 @@ import 'package:bagsak_ani/localization/l10n.dart';
 import '../../widgets/app_back_button.dart';
 
 /// Questions offered on the welcome screen. Seller Mode gets store questions.
+/// Each one is answered by Anita's no-AI mode (assistant/simple_router.py), so
+/// keep them to products, prices, deals, shops, orders and the help pages.
 List<String> get kBuyerSuggestions => [
   l10n.whoSellsMangoesNearMe,
   l10n.whatAreTheCheapestTomatoesRight,
   l10n.whereIsMyOrder,
-  l10n.howDoIPayForMy,
+  l10n.howDoIPay,
   l10n.anyBagsakPresyoDealsToday,
-  l10n.howDoIStoreRipeTomatoes,
+  l10n.howDoITrackMyOrder,
 ];
 
 /// Big one-tap starters on the buyer welcome screen: a short label and the

@@ -5103,7 +5103,7 @@ abstract class AppLocalizations {
   /// No description provided for @howManyFreshnessScansDoI.
   ///
   /// In en, this message translates to:
-  /// **'How many freshness scans do I have left?'**
+  /// **'How does the freshness scanner work?'**
   String get howManyFreshnessScansDoI;
 
   /// No description provided for @howMuchSurplusSupplyDoYou.
@@ -13277,7 +13277,7 @@ abstract class AppLocalizations {
   /// No description provided for @whatAreMyBestSellingProducts.
   ///
   /// In en, this message translates to:
-  /// **'What are my best-selling products this month?'**
+  /// **'What are my best-selling products?'**
   String get whatAreMyBestSellingProducts;
 
   /// No description provided for @whatAreTheCheapestTomatoesRight.
@@ -13349,7 +13349,7 @@ abstract class AppLocalizations {
   /// No description provided for @whatWereTheMostSoldVegetables.
   ///
   /// In en, this message translates to:
-  /// **'What were the most sold vegetables last month?'**
+  /// **'What are the best-selling vegetables on BagsakAni?'**
   String get whatWereTheMostSoldVegetables;
 
   /// No description provided for @whatWillBeDeleted.
@@ -13415,7 +13415,7 @@ abstract class AppLocalizations {
   /// No description provided for @whichOfMyProductsAreSelling.
   ///
   /// In en, this message translates to:
-  /// **'Which of my products are selling slowly?'**
+  /// **'What orders came in for my shop?'**
   String get whichOfMyProductsAreSelling;
 
   /// No description provided for @whichOrdersDoINeedTo.
@@ -13433,7 +13433,7 @@ abstract class AppLocalizations {
   /// No description provided for @whoSellsMangoesNearMe.
   ///
   /// In en, this message translates to:
-  /// **'Who sells mangoes near me?'**
+  /// **'Who sells mangoes?'**
   String get whoSellsMangoesNearMe;
 
   /// No description provided for @whoWeShareItWith.
