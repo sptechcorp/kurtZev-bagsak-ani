@@ -15944,19 +15944,19 @@ abstract class AppLocalizations {
   /// No description provided for @womenMemberTitle.
   ///
   /// In en, this message translates to:
-  /// **'SmartPath Women member'**
+  /// **'Katahum member'**
   String get womenMemberTitle;
 
   /// No description provided for @womenMemberHow.
   ///
   /// In en, this message translates to:
-  /// **'In the SmartPath Women app, open Me > Link BagsakAni. Type the code it shows here.'**
+  /// **'In the Katahum app, open Me > Link BagsakAni. Type the code it shows here.'**
   String get womenMemberHow;
 
   /// No description provided for @womenMemberCode.
   ///
   /// In en, this message translates to:
-  /// **'Code from SmartPath Women'**
+  /// **'Code from Katahum'**
   String get womenMemberCode;
 
   /// No description provided for @womenMemberLink.
@@ -17505,6 +17505,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You use Google. Add a password to also log in with your email. If you set one before, this replaces it.'**
   String get setPasswordGoogleHint;
+
+  /// No description provided for @vehicleMotorcycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Motorcycle'**
+  String get vehicleMotorcycle;
+
+  /// No description provided for @vehicleTricycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tricycle'**
+  String get vehicleTricycle;
+
+  /// No description provided for @vehicleMulticab.
+  ///
+  /// In en, this message translates to:
+  /// **'Multicab'**
+  String get vehicleMulticab;
+
+  /// No description provided for @vehicleTruck.
+  ///
+  /// In en, this message translates to:
+  /// **'Truck'**
+  String get vehicleTruck;
+
+  /// No description provided for @photoCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get photoCamera;
+
+  /// No description provided for @photoGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get photoGallery;
+
+  /// No description provided for @scalePhotoReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Scale photo ready ({name})'**
+  String scalePhotoReady(String name);
+
+  /// No description provided for @saveScaleWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Save scale weight'**
+  String get saveScaleWeight;
+
+  /// No description provided for @orderPlacedFromOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Order placed from accepted offers.'**
+  String get orderPlacedFromOffers;
+
+  /// No description provided for @acceptFarmerOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept {count} farmer offer(s)'**
+  String acceptFarmerOffers(int count);
 
 }
 

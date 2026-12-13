@@ -9532,14 +9532,14 @@ class AppLocalizationsHil extends AppLocalizations {
   String get payToAccountCodeWord => 'code';
 
   @override
-  String get womenMemberTitle => 'Miyembro sang SmartPath Women';
+  String get womenMemberTitle => 'Miyembro sang Katahum';
 
   @override
   String get womenMemberHow =>
-      'Sa SmartPath Women app, buksi ang Me > Link BagsakAni. I-type diri ang code nga magguwa.';
+      'Sa Katahum app, buksi ang Me > Link BagsakAni. I-type diri ang code nga magguwa.';
 
   @override
-  String get womenMemberCode => 'Code halin sa SmartPath Women';
+  String get womenMemberCode => 'Code halin sa Katahum';
 
   @override
   String get womenMemberLink => 'I-link ang akon pagkamiyembro';
@@ -10468,4 +10468,38 @@ class AppLocalizationsHil extends AppLocalizations {
 
   @override
   String get setPasswordGoogleHint => 'Nagagamit ka sang Google. Magdugang sang password para makasulod ka man gamit ang imo email. Kon may password ka na, ini ang ibulos.';
+
+  @override
+  String get vehicleMotorcycle => 'Motorsiklo';
+
+  @override
+  String get vehicleTricycle => 'Traysikel';
+
+  @override
+  String get vehicleMulticab => 'Multicab';
+
+  @override
+  String get vehicleTruck => 'Trak';
+
+  @override
+  String get photoCamera => 'Kamera';
+
+  @override
+  String get photoGallery => 'Mga litrato';
+
+  @override
+  String scalePhotoReady(String name) {
+    return 'Handa na ang litrato sang timbangan ($name)';
+  }
+
+  @override
+  String get saveScaleWeight => 'I-save ang timbang sa timbangan';
+
+  @override
+  String get orderPlacedFromOffers => 'Napadala na ang order halin sa mga ginbaton nga tanyag.';
+
+  @override
+  String acceptFarmerOffers(int count) {
+    return 'Batunon ang $count ka tanyag sang mangunguma';
+  }
 }

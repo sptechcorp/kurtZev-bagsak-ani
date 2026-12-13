@@ -9453,14 +9453,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payToAccountCodeWord => 'code';
 
   @override
-  String get womenMemberTitle => 'SmartPath Women member';
+  String get womenMemberTitle => 'Katahum member';
 
   @override
   String get womenMemberHow =>
-      'In the SmartPath Women app, open Me > Link BagsakAni. Type the code it shows here.';
+      'In the Katahum app, open Me > Link BagsakAni. Type the code it shows here.';
 
   @override
-  String get womenMemberCode => 'Code from SmartPath Women';
+  String get womenMemberCode => 'Code from Katahum';
 
   @override
   String get womenMemberLink => 'Link my membership';
@@ -10374,4 +10374,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setPasswordGoogleHint => 'You use Google. Add a password to also log in with your email. If you set one before, this replaces it.';
+
+  @override
+  String get vehicleMotorcycle => 'Motorcycle';
+
+  @override
+  String get vehicleTricycle => 'Tricycle';
+
+  @override
+  String get vehicleMulticab => 'Multicab';
+
+  @override
+  String get vehicleTruck => 'Truck';
+
+  @override
+  String get photoCamera => 'Camera';
+
+  @override
+  String get photoGallery => 'Gallery';
+
+  @override
+  String scalePhotoReady(String name) {
+    return 'Scale photo ready ($name)';
+  }
+
+  @override
+  String get saveScaleWeight => 'Save scale weight';
+
+  @override
+  String get orderPlacedFromOffers => 'Order placed from accepted offers.';
+
+  @override
+  String acceptFarmerOffers(int count) {
+    return 'Accept $count farmer offer(s)';
+  }
 }

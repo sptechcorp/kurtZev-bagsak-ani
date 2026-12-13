@@ -23,7 +23,7 @@ class MarketSettingsAdmin(MoneyAdminMixin, admin.ModelAdmin):
             'fields': ('withholding_enabled', 'withholding_rate_percent',
                        'withholding_half_base_percent', 'withholding_exempt_annual_limit'),
         }),
-        ('SmartPath Women Membership & Delivery Seats', {
+        ('Katahum Membership & Delivery Seats', {
             'fields': ('women_discount_basic_percent', 'women_discount_bastante_percent',
                        'women_discount_galante_percent', 'women_discount_senior_percent',
                        'women_wowfund_share_percent', 'delivery_seat_monthly_fee',

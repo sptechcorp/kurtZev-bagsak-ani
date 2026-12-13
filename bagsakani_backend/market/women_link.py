@@ -72,7 +72,7 @@ def call(action, **body):
         logger.warning('women %s answered %s', action, res.status_code)
         raise WomenUnavailable()
     if res.status_code >= 400:
-        raise WomenRefused(str(data.get('error') or 'SmartPath Women refused it.'), res.status_code, data)
+        raise WomenRefused(str(data.get('error') or 'Katahum refused it.'), res.status_code, data)
     return data
 
 
@@ -102,7 +102,7 @@ def link(user, code):
     """Redeem her code. Raises WomenRefused with Women's sentence on a bad code."""
     code = ''.join(ch for ch in str(code or '').upper() if ch.isalnum())
     if len(code) != 8:
-        raise WomenRefused('Type the 8-letter code from SmartPath Women > Me > Link BagsakAni.', 400)
+        raise WomenRefused('Type the 8-letter code from Katahum > Me > Link BagsakAni.', 400)
     data = call('link', code=code, external_user=f'bagsakani-user-{user.pk}')
     bp = _profile(user)
     bp.women_link_id = str(data.get('link_id') or '')[:64]
@@ -201,7 +201,7 @@ def queue_purchase(order):
     pct = Decimal(str(MarketSettings.get().women_wowfund_share_percent or 0))
     entry, created = WoWFundEntry.objects.get_or_create(
         idempotency_key=f'wowfund:order:{order.pk}',
-        defaults={'area_name': bp.women_area_name or 'SmartPath Women', 'order': order, 'buyer': order.user,
+        defaults={'area_name': bp.women_area_name or 'Katahum', 'order': order, 'buyer': order.user,
                   'goods_amount': _q(goods), 'share_percent': pct, 'amount': _q(goods * pct / Decimal('100'))})
     if not created and entry.report_status == WoWFundEntry.Report.VOIDED:
         return entry

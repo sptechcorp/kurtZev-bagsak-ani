@@ -157,7 +157,7 @@ class _WeighItemSheetState extends State<_WeighItemSheet> {
                 child: OutlinedButton.icon(
                   onPressed: _saving ? null : () => _pickPhoto(ImageSource.camera),
                   icon: const Icon(Icons.camera_alt_outlined),
-                  label: const Text('Camera'),
+                  label: Text(l10n.photoCamera),
                 ),
               ),
               const SizedBox(width: AppSpace.sm),
@@ -165,14 +165,14 @@ class _WeighItemSheetState extends State<_WeighItemSheet> {
                 child: OutlinedButton.icon(
                   onPressed: _saving ? null : () => _pickPhoto(ImageSource.gallery),
                   icon: const Icon(Icons.photo_library_outlined),
-                  label: const Text('Gallery'),
+                  label: Text(l10n.photoGallery),
                 ),
               ),
             ],
           ),
           if (_photoBytes != null) ...[
             const SizedBox(height: AppSpace.xs),
-            Text('Scale photo ready ($_photoName)', style: TextStyle(color: AppColors.primaryGreen)),
+            Text(l10n.scalePhotoReady(_photoName), style: TextStyle(color: AppColors.primaryGreen)),
           ],
           if (_error != null) ...[
             const SizedBox(height: AppSpace.sm),
@@ -183,7 +183,7 @@ class _WeighItemSheetState extends State<_WeighItemSheet> {
             onPressed: _saving ? null : _submit,
             child: _saving
                 ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                : const Text('Save scale weight'),
+                : Text(l10n.saveScaleWeight),
           ),
         ],
       ),
