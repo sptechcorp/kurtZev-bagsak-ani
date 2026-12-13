@@ -261,6 +261,37 @@ void main() {
     await settle(tester, 40); // the guide's 3-second open cap
   });
 
+  // Owner 2026-12-13: "the tour only shows texts, not the part in the app".
+  testWidgets('a step whose list is empty still points at a real part, with the example', (tester) async {
+    await phone(tester);
+    final progress = GuideProgress(offline: true);
+    final guide = Guide(
+      id: 'buyer_order',
+      role: 'buyer',
+      title: () => 'Sample',
+      icon: Icons.school,
+      steps: [
+        GuideStep(
+          text: () => 'Tap a product.',
+          target: 'missing',
+          fallback: const ['send'],
+          example: (_) => const Text('Example row'),
+        ),
+      ],
+    );
+    await tester.pumpWidget(host(StartPage(
+      pressed: ValueNotifier(0),
+      onStart: (c) => startGuide(c, guide, progress: progress, settle: const Duration(milliseconds: 50)),
+    )));
+    await tester.tap(find.byKey(const Key('start')));
+    await settle(tester, 40);
+    expect(find.text('Tap a product.'), findsOneWidget);
+    expect(debugGuideHole, isNotNull, reason: 'the fallback is lit');
+    expect(debugGuideHole!.overlaps(tester.getRect(find.text('Send money'))), isTrue);
+    expect(find.byKey(const Key('guide-example')), findsOneWidget, reason: 'the list was empty');
+    expect(tester.takeException(), isNull);
+  });
+
   // Sim 2026-12-10: "open your cart here" lit up Cart, Messages and the bell together.
   testWidgets('the cart step lights up the cart button only', (tester) async {
     await phone(tester);

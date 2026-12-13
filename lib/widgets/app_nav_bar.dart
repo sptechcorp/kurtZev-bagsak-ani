@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_tokens.dart';
+import '../guides/tour_target.dart';
 import 'motion.dart';
 
 /// One destination in an [AppNavBar].
@@ -13,11 +14,15 @@ class AppNavItem {
   /// Spoken by TalkBack when it says more than [label] ("Shop location map").
   final String? semanticLabel;
 
+  /// When set, a "How it works" guide can point at this tab.
+  final String? tourId;
+
   const AppNavItem({
     required this.icon,
     required this.activeIcon,
     required this.label,
     this.semanticLabel,
+    this.tourId,
   });
 }
 
@@ -67,11 +72,14 @@ class AppNavBar extends StatelessWidget {
               children: [
                 for (var i = 0; i < items.length; i++)
                   Expanded(
-                    child: _NavButton(
-                      itemKey: ValueKey('$keyPrefix-${items[i].label}'),
-                      item: items[i],
-                      selected: i == selectedIndex,
-                      onTap: () => onTap(i),
+                    child: _tour(
+                      items[i].tourId,
+                      _NavButton(
+                        itemKey: ValueKey('$keyPrefix-${items[i].label}'),
+                        item: items[i],
+                        selected: i == selectedIndex,
+                        onTap: () => onTap(i),
+                      ),
                     ),
                   ),
                 if (trailing != null)
@@ -176,3 +184,5 @@ class _NavButton extends StatelessWidget {
     );
   }
 }
+
+Widget _tour(String? id, Widget child) => id == null ? child : TourTarget(id: id, child: child);

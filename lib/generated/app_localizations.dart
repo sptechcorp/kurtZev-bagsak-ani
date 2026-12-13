@@ -7099,7 +7099,7 @@ abstract class AppLocalizations {
   /// No description provided for @noStoresOnTheMapYet.
   ///
   /// In en, this message translates to:
-  /// **'No stores on the map yet'**
+  /// **'No stores here yet'**
   String get noStoresOnTheMapYet;
 
   /// No description provided for @noStoresWithinKmOfYou.
@@ -17565,6 +17565,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Accept {count} farmer offer(s)'**
   String acceptFarmerOffers(int count);
+
+  /// No description provided for @storesShowWhenOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm stores will show here once farmers open them.'**
+  String get storesShowWhenOpen;
 
 }
 

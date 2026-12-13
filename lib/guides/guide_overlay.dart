@@ -17,6 +17,8 @@ class GuideStep {
     required this.text,
     this.clipId,
     this.target,
+    this.fallback = const [],
+    this.keepExample = false,
     this.screen,
     this.open,
     this.example,
@@ -32,6 +34,14 @@ class GuideStep {
   /// The [TourTarget] id to light up. When it is not on screen (an empty list),
   /// the [example] card is shown instead.
   final String? target;
+
+  /// Tried in order when [target] is not on screen (for example an empty
+  /// list): the step still points at something real.
+  final List<String> fallback;
+
+  /// Shows the [example] card next to the lit-up part (a step about a later
+  /// screen, pointed at where it starts).
+  final bool keepExample;
 
   /// Steps with the same screen share one navigation; null = where the guide started.
   final String? screen;
@@ -51,6 +61,10 @@ class Guide {
   final IconData icon;
   final List<GuideStep> steps;
 }
+
+/// The part the current step lights up (tests only).
+@visibleForTesting
+Rect? debugGuideHole;
 
 OverlayEntry? _activeGuideEntry;
 OverlayState? _activeGuideOverlay;
@@ -130,6 +144,9 @@ class GuideOverlay extends StatefulWidget {
 class _GuideOverlayState extends State<GuideOverlay> {
   int _index = 0;
   Rect? _hole;
+
+  /// The step's own target was missing and a fallback is lit instead.
+  bool _onFallback = false;
   bool _moving = true;
   String? _screen;
   int _gen = 0;
@@ -186,24 +203,34 @@ class _GuideOverlayState extends State<GuideOverlay> {
       await Future<void>.delayed(widget.settle);
     }
     Rect? rect;
-    if (step.target != null) {
-      // Screens load their data: look for the target for up to 2 seconds.
-      for (var tries = 0; tries < 20 && gen == _gen; tries++) {
-        final ctx = TourTargets.contextOf(step.target!);
+    var litIndex = -1;
+    final ids = [?step.target, ...step.fallback];
+    for (final (n, id) in ids.indexed) {
+      // Screens load their data: look for the main target for up to 2
+      // seconds; by then a fallback is already laid out.
+      final maxTries = n == 0 ? 20 : 3;
+      for (var tries = 0; tries < maxTries && gen == _gen; tries++) {
+        final ctx = TourTargets.contextOf(id);
         if (ctx != null && ctx.mounted) {
           try {
             await Scrollable.ensureVisible(ctx, alignment: 0.35, duration: const Duration(milliseconds: 200));
           } catch (_) {}
           await Future<void>.delayed(const Duration(milliseconds: 50));
-          rect = TourTargets.rectOf(step.target!);
-          if (rect != null) break;
+          rect = TourTargets.rectOf(id);
+          if (rect != null) {
+            litIndex = n;
+            break;
+          }
         }
         await Future<void>.delayed(const Duration(milliseconds: 100));
       }
+      if (rect != null || gen != _gen) break;
     }
     if (!mounted || gen != _gen) return;
     setState(() {
       _hole = rect;
+      _onFallback = litIndex > 0 || (litIndex == 0 && step.target == null);
+      debugGuideHole = rect;
       _moving = false;
     });
   }
@@ -242,7 +269,7 @@ class _GuideOverlayState extends State<GuideOverlay> {
     final hole = _hole;
     final cardOnTop = hole != null && hole.center.dy > size.height / 2;
     final step = _isDoneStep ? null : _steps[_index];
-    final showExample = step?.example != null && (step!.target == null || hole == null) && !_moving;
+    final showExample = step?.example != null && (step!.keepExample || hole == null || _onFallback) && !_moving;
 
     return Material(
       type: MaterialType.transparency,

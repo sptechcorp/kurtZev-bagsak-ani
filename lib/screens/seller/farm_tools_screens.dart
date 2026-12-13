@@ -212,9 +212,12 @@ class _WalkInSaleScreenState extends State<WalkInSaleScreen> {
               Text(l10n.ftNoFeeNote, style: context.text.bodySmall?.copyWith(color: AppColors.secondaryText)),
               const SizedBox(height: AppSpace.md),
               if (_cart.isNotEmpty) _cartCard(),
-              Text(
-                l10n.ftChooseProducts,
-                style: const TextStyle(fontWeight: FontWeight.w700, fontSize: AppTextSize.bodyLarge),
+              TourTarget(
+                id: 'walkin-products',
+                child: Text(
+                  l10n.ftChooseProducts,
+                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: AppTextSize.bodyLarge),
+                ),
               ),
               const SizedBox(height: AppSpace.sm),
               if (_error != null)

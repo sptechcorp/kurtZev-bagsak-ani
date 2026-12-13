@@ -84,6 +84,11 @@ class RevocationAwareTokenRefreshSerializer(TokenRefreshSerializer):
         refresh = self.token_class(attrs['refresh'])
         user_id = refresh.payload.get(api_settings.USER_ID_CLAIM)
         user = get_user_model().objects.filter(**{api_settings.USER_ID_FIELD: user_id}).first()
-        if user is not None and token_predates_revocation(user, refresh):
+        if user is None:
+            # The account was deleted. SimpleJWT's own lookup would raise
+            # DoesNotExist (a 500), which the app reads as "server busy" and
+            # keeps retrying; a 401 signs the app out cleanly instead.
+            raise InvalidToken('This account no longer exists.')
+        if token_predates_revocation(user, refresh):
             raise InvalidToken('Session has been revoked.')
         return super().validate(attrs)

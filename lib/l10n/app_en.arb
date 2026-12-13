@@ -2008,7 +2008,7 @@
   "noStoreLocationSelectedYet": "No pickup point chosen yet.",
   "noStoresFound": "No stores found",
   "noStoresMatchTheseFilters": "No stores match these filters.",
-  "noStoresOnTheMapYet": "No stores on the map yet",
+  "noStoresOnTheMapYet": "No stores here yet",
   "noStoresWithinKmOfYou": "No stores within {nearbyRadiusKm} km of you yet.",
   "@noStoresWithinKmOfYou": {
     "placeholders": {
@@ -5265,5 +5265,6 @@
   "saveScaleWeight": "Save scale weight",
   "orderPlacedFromOffers": "Order placed from accepted offers.",
   "acceptFarmerOffers": "Accept {count} farmer offer(s)",
-  "@acceptFarmerOffers": {"placeholders": {"count": {"type": "int"}}}
+  "@acceptFarmerOffers": {"placeholders": {"count": {"type": "int"}}},
+  "storesShowWhenOpen": "Farm stores will show here once farmers open them."
 }
