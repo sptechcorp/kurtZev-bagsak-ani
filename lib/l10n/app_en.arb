@@ -1497,7 +1497,7 @@
   },
   "inTheAppOpenProfileSettings": "In the app, open Profile → Settings → Account & data → Delete account.",
   "includedOnEveryPlan": "Included on every plan",
-  "incorrectEmailOrPassword": "Incorrect email or password.",
+  "incorrectEmailOrPassword": "Incorrect email or password. Joined with Google? Tap Continue with Google, or use Forgot password to set a password for this email.",
   "increaseQuantity": "Increase quantity",
   "individualFarmer": "Individual Farmer",
   "individualLocalFarmer": "Individual Local Farmer",
@@ -5245,5 +5245,13 @@
   "chooseOwnPasswordIntro": "You signed in with a temporary password. Choose your own to continue. The temporary one stops working once you change it.",
   "temporaryPassword": "Temporary password",
   "pleaseEnterTheTemporaryPassword": "Please enter the temporary password",
-  "errPasswordChangeRequired": "Choose your own password to continue."
+  "errPasswordChangeRequired": "Choose your own password to continue.",
+  "clearNotification": "Clear",
+  "clearAllNotifications": "Clear all",
+  "clearAllNotificationsTitle": "Clear all notifications?",
+  "clearAllNotificationsBody": "They are removed from this list for good. Your orders and messages stay as they are.",
+  "notificationsCleared": "Notifications cleared",
+  "notificationCleared": "Notification cleared",
+  "setAPassword": "Set a password",
+  "setPasswordGoogleHint": "You use Google. Add a password to also log in with your email. If you set one before, this replaces it."
 }

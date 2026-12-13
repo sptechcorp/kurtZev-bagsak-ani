@@ -17458,6 +17458,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose your own password to continue.'**
   String get errPasswordChangeRequired;
+  /// No description provided for @clearNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clearNotification;
+
+  /// No description provided for @clearAllNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get clearAllNotifications;
+
+  /// No description provided for @clearAllNotificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all notifications?'**
+  String get clearAllNotificationsTitle;
+
+  /// No description provided for @clearAllNotificationsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They are removed from this list for good. Your orders and messages stay as they are.'**
+  String get clearAllNotificationsBody;
+
+  /// No description provided for @notificationsCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications cleared'**
+  String get notificationsCleared;
+
+  /// No description provided for @notificationCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification cleared'**
+  String get notificationCleared;
+
+  /// No description provided for @setAPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a password'**
+  String get setAPassword;
+
+  /// No description provided for @setPasswordGoogleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You use Google. Add a password to also log in with your email. If you set one before, this replaces it.'**
+  String get setPasswordGoogleHint;
+
 }
 
 class _AppLocalizationsDelegate

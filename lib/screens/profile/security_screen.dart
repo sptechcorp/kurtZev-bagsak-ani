@@ -94,12 +94,12 @@ class _SecurityScreenState extends State<SecurityScreen> {
     await Navigator.of(context).push<String>(ForgotPasswordScreen.route(initialEmail: email));
   }
 
-  Future<void> _changePassword() async {
+  Future<void> _changePassword({bool setOnly = false}) async {
     if (_busy) return;
     final changed = await showDialog<bool>(
       context: context,
       barrierDismissible: false,
-      builder: (_) => const ChangePasswordDialog(),
+      builder: (_) => ChangePasswordDialog(setOnly: setOnly),
     );
     if (changed == true && mounted) _toast(l10n.yourPasswordHasBeenChangedSuccessfully);
   }
@@ -221,6 +221,26 @@ class _SecurityScreenState extends State<SecurityScreen> {
                             icon: Icons.lock_reset_rounded,
                             title: l10n.resetPasswordByEmail,
                             onTap: () => _resetPassword(status.email!),
+                          ),
+                        ],
+
+                        // Signed in with Google only: a password can be added,
+                        // so the same account also logs in with email.
+                        if (status.authSession && !status.passwordSignIn && status.email != null) ...[
+                          const SizedBox(height: AppSpace.xl),
+                          _sectionTitle(l10n.password),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: AppSpace.lg, vertical: AppSpace.xs),
+                            child: Text(
+                              l10n.setPasswordGoogleHint,
+                              style: TextStyle(color: AppColors.secondaryText, fontSize: AppTextSize.body),
+                            ),
+                          ),
+                          _actionItem(
+                            key: const Key('security_set_password'),
+                            icon: Icons.lock_outline,
+                            title: l10n.setAPassword,
+                            onTap: () => _changePassword(setOnly: true),
                           ),
                         ],
 
@@ -350,7 +370,11 @@ class _SecurityScreenState extends State<SecurityScreen> {
 /// cleared and disposed on close; no password leaves this dialog except
 /// through [AuthProvider.changePassword].
 class ChangePasswordDialog extends StatefulWidget {
-  const ChangePasswordDialog({super.key});
+  const ChangePasswordDialog({super.key, this.setOnly = false});
+
+  /// Google-only account adding a password: no current password to prove,
+  /// the Google sign-in already did.
+  final bool setOnly;
 
   /// The shared sign-up rules ([PasswordRules]), plus: not the current one.
   static String? newPasswordProblem(String value, {String current = '', String? email}) {
@@ -403,10 +427,15 @@ class _ChangePasswordDialogState extends State<ChangePasswordDialog> {
 
     setState(() => _saving = true);
     try {
-      await context.read<AuthProvider>().changePassword(
-            currentPassword: _current.text,
-            newPassword: _newPassword.text,
-          );
+      final auth = context.read<AuthProvider>();
+      if (widget.setOnly) {
+        await auth.setPassword(_newPassword.text);
+      } else {
+        await auth.changePassword(
+          currentPassword: _current.text,
+          newPassword: _newPassword.text,
+        );
+      }
       _clear();
       if (mounted) Navigator.pop(context, true);
     } catch (e) {
@@ -430,14 +459,14 @@ class _ChangePasswordDialogState extends State<ChangePasswordDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text(l10n.changePassword),
+      title: Text(widget.setOnly ? l10n.setAPassword : l10n.changePassword),
       content: SingleChildScrollView(
         child: Form(
           key: _formKey,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              TextFormField(
+              if (!widget.setOnly) TextFormField(
                 key: const Key('current_password_field'),
                 controller: _current,
                 obscureText: _obscure,
@@ -499,7 +528,7 @@ class _ChangePasswordDialogState extends State<ChangePasswordDialog> {
                   height: 20,
                   child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.onPrimary),
                 )
-              : Text(l10n.changePassword),
+              : Text(widget.setOnly ? l10n.setAPassword : l10n.changePassword),
         ),
       ],
     );

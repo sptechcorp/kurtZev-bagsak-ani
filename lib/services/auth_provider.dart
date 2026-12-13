@@ -1250,6 +1250,22 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
+  /// Adds a password to an account that signs in with Google, so the same
+  /// account also logs in with its email. The Google sign-in on this device
+  /// proves who it is; Supabase keeps the password, never Django.
+  Future<void> setPassword(String newPassword) async {
+    final status = securityStatus;
+    if (!status.authSession || status.passwordSignIn) {
+      throw ApiException(l10n.passwordChangeIsNotAvailableFor);
+    }
+    try {
+      await _auth.updatePassword(newPassword);
+    } on AuthServiceException catch (e) {
+      throw _securityError(e);
+    }
+    notifyListeners();
+  }
+
   /// "Choose your own password" after signing in with a temporary one:
   /// [temporaryPassword] proves it is the same person, [newPassword] becomes
   /// the password, and the app continues as after any sign-in.

@@ -3094,7 +3094,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get includedOnEveryPlan => 'Kasama sa bawat plan';
 
   @override
-  String get incorrectEmailOrPassword => 'Mali ang email o password.';
+  String get incorrectEmailOrPassword => 'Mali ang email o password. Nag-sign up gamit ang Google? Pindutin ang Continue with Google, o gamitin ang Forgot password para gumawa ng password sa email na ito.';
 
   @override
   String get increaseQuantity => 'Dagdagan ang dami';
@@ -10409,4 +10409,28 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get errPasswordChangeRequired =>
       'Pumili ng sarili mong password para magpatuloy.';
+
+  @override
+  String get clearNotification => 'Burahin';
+
+  @override
+  String get clearAllNotifications => 'Burahin lahat';
+
+  @override
+  String get clearAllNotificationsTitle => 'Burahin ang lahat ng abiso?';
+
+  @override
+  String get clearAllNotificationsBody => 'Mawawala na ang mga ito sa listahan. Mananatili ang iyong mga order at mensahe.';
+
+  @override
+  String get notificationsCleared => 'Nabura na ang mga abiso';
+
+  @override
+  String get notificationCleared => 'Nabura na ang abiso';
+
+  @override
+  String get setAPassword => 'Gumawa ng password';
+
+  @override
+  String get setPasswordGoogleHint => 'Gumagamit ka ng Google. Magdagdag ng password para makapag-log in ka rin gamit ang iyong email. Kung may password ka na, papalitan ito.';
 }
