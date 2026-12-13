@@ -56,7 +56,7 @@ class WomenLinkView(APIView):
         except women_link.WomenRefused as exc:
             return Response({'error': exc.message}, status=exc.status if exc.status < 500 else 409)
         except women_link.WomenUnavailable:
-            return Response({'error': 'SmartPath Women is not answering. Try again in a few minutes.'}, status=503)
+            return Response({'error': 'Katahum is not answering. Try again in a few minutes.'}, status=503)
 
     def delete(self, request):
         women_link.unlink(request.user)

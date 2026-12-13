@@ -393,8 +393,8 @@ def _sections(user):
                      _changelist('subscriptions', 'subscriptionpaymentaccount'), 'GCash / bank receiving accounts'),
                 item('smartpath_income.view_smartpathpaymentaccount', 'SmartPath seat payment account',
                      _changelist('smartpath_income', 'smartpathpaymentaccount'), 'Where farmers pay delivery seats'),
-                item('market.view_wowfundentry', 'SmartPath Women 2% (WoWFund)', _changelist('market', 'wowfundentry'),
-                     'Member purchases reported to SmartPath Women'),
+                item('market.view_wowfundentry', 'Katahum 2% (WoWFund)', _changelist('market', 'wowfundentry'),
+                     'Member purchases reported to Katahum'),
             ],
         },
         {

@@ -133,11 +133,11 @@ class _FarmerOwesCardState extends State<FarmerOwesCard> {
             isExpanded: true,
             value: _vehicle,
             onChanged: (v) => setState(() => _vehicle = v ?? 'motorcycle'),
-            items: const [
-              DropdownMenuItem(value: 'motorcycle', child: Text('Motorcycle')),
-              DropdownMenuItem(value: 'tricycle', child: Text('Tricycle')),
-              DropdownMenuItem(value: 'multicab', child: Text('Multicab')),
-              DropdownMenuItem(value: 'truck', child: Text('Truck')),
+            items: [
+              DropdownMenuItem(value: 'motorcycle', child: Text(l10n.vehicleMotorcycle)),
+              DropdownMenuItem(value: 'tricycle', child: Text(l10n.vehicleTricycle)),
+              DropdownMenuItem(value: 'multicab', child: Text(l10n.vehicleMulticab)),
+              DropdownMenuItem(value: 'truck', child: Text(l10n.vehicleTruck)),
             ],
           ),
           const SizedBox(height: AppSpace.sm),

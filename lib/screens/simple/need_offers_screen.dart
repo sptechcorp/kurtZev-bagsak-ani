@@ -44,7 +44,7 @@ class _NeedOffersScreenState extends State<NeedOffersScreen> {
       if (!mounted) return;
       if (result != null) {
         ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-          const SnackBar(content: Text('Order placed from accepted offers.')),
+          SnackBar(content: Text(l10n.orderPlacedFromOffers)),
         );
         Navigator.of(context).pop(true);
       }
@@ -126,7 +126,7 @@ class _NeedOffersScreenState extends State<NeedOffersScreen> {
                         onPressed: _submitting ? null : _acceptOffers,
                         child: _submitting
                             ? const CircularProgressIndicator()
-                            : Text('Accept ${accepted.length} farmer offer(s)'),
+                            : Text(l10n.acceptFarmerOffers(accepted.length)),
                       ),
                     ),
                   ),

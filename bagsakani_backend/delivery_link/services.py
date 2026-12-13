@@ -321,7 +321,7 @@ def _check_order(order, seller):
         raise BookingError('This order is not for delivery.')
     own = next((c for c in (order.delivery_choices or []) if c.get('seller_id') == seller.pk), None)
     if own is not None and own.get('method') == 'group':
-        raise BookingError(f"Bring these goods to {own.get('bring_to') or 'the SmartPath Women pickup place'} "
+        raise BookingError(f"Bring these goods to {own.get('bring_to') or 'the Katahum pickup place'} "
                            "before the delivery day; the group's rider takes them to the buyer.")
     if own is not None and own.get('method') == 'pickup':
         raise BookingError('The buyer picks this up from your farm.')

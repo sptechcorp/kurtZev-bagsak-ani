@@ -416,8 +416,8 @@ FARM_REASONS = {
     'no_rider': "no delivery for this farm right now. Choose pickup.",
     'no_price': "delivery has no price for this trip. Choose pickup.",
     'use_deliver': "choose Deliver to me.",
-    'not_member': "group delivery is for SmartPath Women members (link your account first).",
-    'farm_far_from_group': "is too far from your SmartPath Women group's pickup place for group delivery.",
+    'not_member': "group delivery is for Katahum members (link your account first).",
+    'farm_far_from_group': "is too far from your Katahum group's pickup place for group delivery.",
     'too_far_group': "your home is past your group's delivery distance.",
 }
 
