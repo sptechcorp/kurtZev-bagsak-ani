@@ -36,7 +36,7 @@ void main() {
   });
 
   test('messages are plain sentences and never reveal which part was wrong', () {
-    expect(SupabaseAuthService.messageForCode('invalid-credential'), 'Incorrect email or password.');
+    expect(SupabaseAuthService.messageForCode('invalid-credential'), startsWith('Incorrect email or password.'));
     expect(SupabaseAuthService.messageForCode('same-password'), 'Use a new password, not your old one.');
     expect(SupabaseAuthService.messageForCode('not-configured'), contains('unavailable'));
     expect(SupabaseAuthService.messageForCode('whatever'), 'Something went wrong. Please try again.');

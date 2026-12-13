@@ -23,7 +23,7 @@ jobs:
           cache: pip
           cache-dependency-path: bagsakani_backend/requirements.txt
       - run: pip install -r requirements.txt
-      - run: python manage.py test --parallel auto
+      - run: python manage.py test
 
   app:
     runs-on: ubuntu-latest
