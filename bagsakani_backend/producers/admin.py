@@ -39,6 +39,14 @@ class OfficeStaffAdmin(admin.ModelAdmin):
     list_filter = ('is_active', 'level', 'role')
     raw_id_fields = ('user', 'invited_by', 'municipality', 'province', 'region')
 
+    # Office staff (MAO/PAO/DA heads and officers) carry portal rights over farmers.
+    # Only a super admin adds or changes them here; other staff may look.
+    def has_add_permission(self, request):
+        return request.user.is_active and request.user.is_superuser
+
+    def has_change_permission(self, request, obj=None):
+        return request.user.is_active and request.user.is_superuser
+
 
 @admin.register(LocalPriceReport)
 class LocalPriceReportAdmin(admin.ModelAdmin):

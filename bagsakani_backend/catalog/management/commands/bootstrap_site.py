@@ -97,6 +97,9 @@ class Command(BaseCommand):
         'reservations.preorder', 'reservations.harvestoutcome',
     }
 
+    # Rights-bearing records only a super admin may add or change, whatever a role's app access.
+    _SUPER_ADMIN_ONLY_MODELS = {'producers.officestaff'}
+
     def _support(self):
         from django.contrib.auth.models import Group, Permission
 
@@ -171,7 +174,8 @@ class Command(BaseCommand):
                     continue
                 if action == 'view' and (ct.app_label in read_apps or ct.app_label in write_apps or key in write_models):
                     wanted.append(perm)
-                elif action in ('add', 'change') and (ct.app_label in write_apps or key in write_models):
+                elif action in ('add', 'change') and key not in self._SUPER_ADMIN_ONLY_MODELS and (
+                        ct.app_label in write_apps or key in write_models):
                     wanted.append(perm)
             group.permissions.set(wanted)
 
