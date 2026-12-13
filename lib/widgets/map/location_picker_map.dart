@@ -740,7 +740,7 @@ class LocationPickerMapState extends State<LocationPickerMap> {
   /// The same pins as [_buildMarkers], as Google bitmap markers.
   Set<gm.Marker> _buildGoogleMarkers(double ratio) {
     final markers = <gm.Marker>{};
-    var z = 1.0;
+    var z = 1;
 
     final ordered = [
       ...widget.markers.where((m) => !m.isSelected),
@@ -766,7 +766,7 @@ class LocationPickerMapState extends State<LocationPickerMap> {
           position: _toGoogle(data.point),
           icon: pin.icon,
           anchor: pin.anchor,
-          zIndex: z++,
+          zIndexInt: z++,
           consumeTapEvents: onTap != null,
           onTap: onTap == null ? null : () => onTap(data),
         ),
@@ -781,7 +781,7 @@ class LocationPickerMapState extends State<LocationPickerMap> {
           position: _toGoogle(widget.currentLocation!),
           icon: pin.icon,
           anchor: const Offset(0.5, 0.5),
-          zIndex: z++,
+          zIndexInt: z++,
           consumeTapEvents: true,
         ),
       );
@@ -802,7 +802,7 @@ class LocationPickerMapState extends State<LocationPickerMap> {
           position: _toGoogle(widget.sellerLocation!),
           icon: pin.icon,
           anchor: pin.anchor,
-          zIndex: z++,
+          zIndexInt: z++,
           consumeTapEvents: true,
         ),
       );
@@ -827,7 +827,7 @@ class LocationPickerMapState extends State<LocationPickerMap> {
           position: _toGoogle(_selected!),
           icon: pin.icon,
           anchor: pin.anchor,
-          zIndex: z++,
+          zIndexInt: z++,
           consumeTapEvents: true,
         ),
       );
