@@ -446,6 +446,12 @@ def handle_message(user, message, history=None, llm: Optional[LLMProvider] = Non
     All provider calls for the message share AI_CHAT_TIME_BUDGET_SECONDS, so the
     API answers (or fails with AI_TIMEOUT) before the app's own request timeout.
     """
+    from . import simple_router
+
+    if llm is None and simple_router.mode() == 'simple':
+        if user is None or not getattr(user, 'is_authenticated', False):
+            raise AssistantError(localize('Please sign in to use the assistant.'), 'NOT_AUTHENTICATED', 401)
+        return simple_router.handle_simple(user, _clean_message(message), history)
     with time_budget(getattr(settings, 'AI_CHAT_TIME_BUDGET_SECONDS', 75)):
         return _handle_message(user, message, history, llm)
 

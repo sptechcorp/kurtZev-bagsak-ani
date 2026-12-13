@@ -2932,7 +2932,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get howManyFreshnessScansDoI =>
-      'How many freshness scans do I have left?';
+      'How does the freshness scanner work?';
 
   @override
   String get howMuchSurplusSupplyDoYou =>
@@ -7817,7 +7817,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whatAreMyBestSellingProducts =>
-      'What are my best-selling products this month?';
+      'What are my best-selling products?';
 
   @override
   String get whatAreTheCheapestTomatoesRight =>
@@ -7858,7 +7858,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whatWereTheMostSoldVegetables =>
-      'What were the most sold vegetables last month?';
+      'What are the best-selling vegetables on BagsakAni?';
 
   @override
   String get whatWillBeDeleted => 'What will be deleted';
@@ -7895,7 +7895,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whichOfMyProductsAreSelling =>
-      'Which of my products are selling slowly?';
+      'What orders came in for my shop?';
 
   @override
   String get whichOrdersDoINeedTo => 'Which orders do I need to ship?';
@@ -7905,7 +7905,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'While a request is pending, your current plan stays unchanged.';
 
   @override
-  String get whoSellsMangoesNearMe => 'Who sells mangoes near me?';
+  String get whoSellsMangoesNearMe => 'Who sells mangoes?';
 
   @override
   String get whoWeShareItWith => 'Who we share it with';

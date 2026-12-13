@@ -187,7 +187,9 @@ class MarketplaceDiagnostics(MarketplaceData):
         llm = ScriptedLLM(plan('marketplace_analytics', ('marketplace_top_products', {'limit': 3})),
                           [answer('Passi Harvest Co-op sold 14 kg of tomato.'),
                            answer('Passi Harvest Co-op sold 14 kg of tomato.')])
-        body = ask(self.buyer1, 'Top products?', llm).json()
+        # A fixed clock: on a day or hour that is 14, the reply's own "as of" time held a 14.
+        with mock.patch('django.utils.timezone.now', return_value=at(2026, 11, 9, 10, 5)):
+            body = ask(self.buyer1, 'Top products?', llm).json()
         self.assertFalse(body['verified'])  # 14 is hidden from buyers, so it is not evidence
         self.assertNotIn('14 kg', body['reply'])
 

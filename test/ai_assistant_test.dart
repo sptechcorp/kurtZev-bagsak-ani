@@ -336,11 +336,11 @@ void main() {
       expect(find.byKey(const ValueKey('ai-welcome')), findsOneWidget);
       expect(find.text("Hi! I'm Anita 🌱"), findsOneWidget);
       expect(find.text(kBuyerSuggestions.first), findsOneWidget);
-      await tester.ensureVisible(find.text('How do I pay for my order?'));
+      await tester.ensureVisible(find.text('How do I pay?'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('How do I pay for my order?'));
+      await tester.tap(find.text('How do I pay?'));
       await tester.pumpAndSettle();
-      expect(service.sent.single.message, 'How do I pay for my order?');
+      expect(service.sent.single.message, 'How do I pay?');
       expect(find.text('Pay in cash when you receive your order.'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
