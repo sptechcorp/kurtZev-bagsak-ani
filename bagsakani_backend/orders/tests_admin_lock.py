@@ -16,7 +16,7 @@ from django.test import RequestFactory, TestCase
 from django.urls import reverse
 
 from accounts.models import User
-from orders.admin import OrderAdmin
+from orders.admin import OrderAdmin, OrderItemInline
 from orders.models import Order, OrderItem
 from products.models import Product
 from sellers.models import SellerProfile
@@ -116,7 +116,7 @@ class OrderAdminLockTests(TestCase):
         request = RequestFactory().get(self.url)
         request.user = self.care
         model_admin = OrderAdmin(Order, site)
-        item_inline = model_admin.get_inline_instances(request, self.order)[0]
+        item_inline = OrderItemInline(Order, site)
         self.assertFalse(item_inline.has_add_permission(request, self.order))
         locked = item_inline.get_readonly_fields(request, self.order)
         for field in ('price', 'quantity', 'seller_net', 'commission_amount', 'actual_weight',
