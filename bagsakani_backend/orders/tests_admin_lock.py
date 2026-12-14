@@ -7,6 +7,8 @@ from the order page. Delivery details stay editable for support work.
 """
 from decimal import Decimal
 
+from django.db.models.fields.files import FieldFile
+
 from django.contrib.admin.sites import site
 from django.contrib.auth.models import Permission
 from django.core.exceptions import PermissionDenied
@@ -51,8 +53,8 @@ class OrderAdminLockTests(TestCase):
         data = {}
         for bf in page.context['adminform'].form:
             value = bf.value()
-            if hasattr(value, 'field') and not value:
-                continue  # an empty file field is left out, as a browser would
+            if isinstance(value, FieldFile):
+                continue  # file fields are left out, as a browser sends no file back
             data[bf.html_name] = '' if value is None else value
         for inline in page.context['inline_admin_formsets']:
             formset = inline.formset
@@ -61,7 +63,7 @@ class OrderAdminLockTests(TestCase):
             for form in formset.forms:
                 for bf in form:
                     value = bf.value()
-                    if value is not None:
+                    if value is not None and not isinstance(value, FieldFile):
                         data[bf.html_name] = value
         return data
 
