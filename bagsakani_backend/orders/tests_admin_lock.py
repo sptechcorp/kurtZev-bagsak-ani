@@ -51,6 +51,8 @@ class OrderAdminLockTests(TestCase):
         data = {}
         for bf in page.context['adminform'].form:
             value = bf.value()
+            if hasattr(value, 'field') and not value:
+                continue  # an empty file field is left out, as a browser would
             data[bf.html_name] = '' if value is None else value
         for inline in page.context['inline_admin_formsets']:
             formset = inline.formset
@@ -90,7 +92,8 @@ class OrderAdminLockTests(TestCase):
     def test_super_admin_cannot_complete_from_the_page_either(self):
         data = self._form_data(self.owner)
         data['status'] = Order.Status.COMPLETED
-        self.client.post(self.url, data)
+        response = self.client.post(self.url, data)
+        self.assertEqual(response.status_code, 302)
         self.order.refresh_from_db()
         self.assertEqual(self.order.status, Order.Status.TO_SHIP)
 
