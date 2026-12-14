@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.core.exceptions import PermissionDenied
 
 from accounts.roles import MoneyAdminMixin
 from django.utils.translation import gettext_lazy as _
@@ -20,6 +21,9 @@ class OrderEventInline(admin.TabularInline):
     def has_add_permission(self, request, obj=None):
         return False
 
+    def has_delete_permission(self, request, obj=None):
+        return False
+
     def has_change_permission(self, request, obj=None):
         return False
 
@@ -28,9 +32,14 @@ class OrderEventInline(admin.TabularInline):
 
 
 class OrderItemInline(admin.TabularInline):
+    """What the buyer ordered, as it was paid. Nobody adds, changes or removes lines here."""
     model = OrderItem
     extra = 0
+    can_delete = False
     readonly_fields = ('product', 'seller', 'product_name', 'quantity', 'price', 'unit', 'total_price')
+
+    def has_add_permission(self, request, obj=None):
+        return False
 
 
 @admin.register(Order)
@@ -67,7 +76,34 @@ class OrderAdmin(MoneyAdminMixin, admin.ModelAdmin):
             'fields': ('created_at', 'updated_at')
         }),
     )
-    readonly_fields = ('created_at', 'updated_at')
+    # Money and status are never typed in here. Saving an order as Completed
+    # releases the held payment to the farmer (escrow/signals.py), so status
+    # and totals move only through the buyer's, farmer's and rider's own steps,
+    # the dispute actions in Escrow, or a super admin's "Do a step" (which
+    # needs a reason and goes in the order history). Staff can still fix the
+    # delivery details.
+    LOCKED_FIELDS = (
+        'order_number', 'user', 'status', 'payment_method',
+        'subtotal', 'shipping_fee', 'total_amount',
+    )
+    readonly_fields = LOCKED_FIELDS + ('created_at', 'updated_at')
+
+    def has_add_permission(self, request):
+        # Orders come only from a buyer's checkout.
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        # An order is money history: cancel it with "Do a step", never delete it.
+        return False
+
+    def save_model(self, request, obj, form, change):
+        if change and obj.pk:
+            before = Order.objects.filter(pk=obj.pk).values(*self.LOCKED_FIELDS).first() or {}
+            for field in self.LOCKED_FIELDS:
+                current = obj.user_id if field == 'user' else getattr(obj, field)
+                if field in before and current != before[field]:
+                    raise PermissionDenied('Order status and money cannot be changed on this page.')
+        super().save_model(request, obj, form, change)
 
     @admin.display(description='Buyer Email', ordering='user__email')
     def get_buyer_email(self, obj):
