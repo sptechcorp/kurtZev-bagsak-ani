@@ -38,6 +38,12 @@ class OrderItemInline(admin.TabularInline):
     can_delete = False
     readonly_fields = ('product', 'seller', 'product_name', 'quantity', 'price', 'unit', 'total_price')
 
+    def get_readonly_fields(self, request, obj=None):
+        # Every line field is locked: price, weight, commission and the farmer's
+        # share (seller_net) all feed what escrow pays out.
+        names = [f.name for f in self.model._meta.concrete_fields if f.name not in ('id', 'order')]
+        return tuple(dict.fromkeys(list(self.readonly_fields) + names))
+
     def has_add_permission(self, request, obj=None):
         return False
 

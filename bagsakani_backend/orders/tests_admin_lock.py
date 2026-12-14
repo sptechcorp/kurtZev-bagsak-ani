@@ -118,6 +118,11 @@ class OrderAdminLockTests(TestCase):
         model_admin = OrderAdmin(Order, site)
         item_inline = model_admin.get_inline_instances(request, self.order)[0]
         self.assertFalse(item_inline.has_add_permission(request, self.order))
+        locked = item_inline.get_readonly_fields(request, self.order)
+        for field in ('price', 'quantity', 'seller_net', 'commission_amount', 'actual_weight',
+                      'weight_adjustment_amount', 'scale_photo'):
+            self.assertIn(field, locked)
+        self.assertFalse(any(k.endswith('seller_net') or k.endswith('-price') for k in data))
         self.assertFalse(item_inline.has_delete_permission(request, self.order))
 
     def test_save_refuses_a_changed_status_even_if_the_form_is_bypassed(self):
